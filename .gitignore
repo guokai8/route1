@@ -1,0 +1,37 @@
+# Environments & caches
+.venv/
+.venv-gears/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+temp/
+route1_backup_*/
+
+# Large raw / derived binary data (archived separately / reproduced via scripts)
+data/
+*.h5ad
+*.npz
+*.parquet
+*.zip
+*.zip.bak
+*.pt
+*.pkl
+*.tar.gz
+*.pdf
+*.docx
+!submission/figures/*.pdf
+!submission/figures/*/output/*.pdf
+!submission/manuscript/build/manuscript.pdf
+results/prospective/frozen_*.npz
+results/prospective_tcell/frozen_*.npz
+submission/supplementary/SuppData_*.tsv.gz
+
+# Nested standalone package repository
+software/relconf/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
