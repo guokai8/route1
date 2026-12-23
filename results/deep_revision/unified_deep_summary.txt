@@ -1,0 +1,29 @@
+=== C2 Diagnostics (5-fold) ===
+       model screen    n  n_lin_overlap  rho_med    r_med  r_med_lin_overlap  spearman_r_rho  spearman_r_rho_lin_overlap  spearman_unc_r  spearman_nn_r  augrc_unc  augrc_rho  augrc_rand
+GEARS (K562)   k562 1087            412 0.678065 0.339768           0.360701        0.606498                    0.622177       -0.435953       0.703493   0.342304   0.275608    0.314465
+scGPT (K562)   k562 1092            412 0.680880 0.291676           0.332785        0.551170                    0.578093       -0.164074       0.387450   0.356370   0.314222    0.345075
+GEARS (RPE1)   rpe1    0              0      NaN      NaN                NaN             NaN                         NaN             NaN            NaN        NaN        NaN         NaN
+
+=== Conformal Bounds ===
+       model      method     marg      low    med_u     info    augrc
+GEARS (K562)         SCP 0.895270 0.803788 0.897652 0.000000 0.317097
+GEARS (K562)   NCP-model 0.900647 0.832008 0.914933 0.394770 0.272908
+GEARS (K562)   NCP-xline 0.903054 0.863487 0.846376 0.447324 0.265358
+GEARS (K562)  Mond-prior 0.907346 0.869965 0.850185 0.442112 0.265359
+GEARS (K562)  Rob2-xline 0.952848 0.931166 0.927084 0.367342 0.265358
+GEARS (K562) Oracle-Mond 0.908509 0.906501 0.885650 0.400570 0.269795
+scGPT (K562)         SCP 0.903732 0.860180 0.933171 0.000000 0.347124
+scGPT (K562)   NCP-model 0.903374 0.876218 0.997720 0.124723 0.325652
+scGPT (K562)   NCP-xline 0.901837 0.899309 0.903620 0.300902 0.308002
+scGPT (K562)  Mond-prior 0.904302 0.901973 0.905785 0.298802 0.308000
+scGPT (K562)  Rob2-xline 0.953850 0.958489 0.985773 0.219510 0.308002
+scGPT (K562) Oracle-Mond 0.913150 0.911415 1.015967 0.177354 0.319221
+
+=== Conformal Selection (r > 0.3, q = 0.2) ===
+       model     method      fdp    power  n_sel
+GEARS (K562) model-pool 0.212834 0.745691  59.34
+GEARS (K562) xline-pool 0.200987 0.871348  67.82
+GEARS (K562) xline-mond 0.203210 0.872595  68.14
+scGPT (K562) model-pool 0.144632 0.154836  10.91
+scGPT (K562) xline-pool 0.196142 0.626612  42.76
+scGPT (K562) xline-mond 0.203430 0.641883  44.10

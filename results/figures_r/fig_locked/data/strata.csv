@@ -1,0 +1,17 @@
+screen,method,stratum,cov
+K562 GW (locked),Pooled,Complete priors,0.795
+K562 GW (locked),Pooled,Incomplete priors,0.935
+K562 GW (locked),Stratified,Complete priors,0.915
+K562 GW (locked),Stratified,Incomplete priors,0.893
+HCT116 GW*,Pooled,Complete priors,0.738
+HCT116 GW*,Pooled,Incomplete priors,0.936
+HCT116 GW*,Stratified,Complete priors,0.908
+HCT116 GW*,Stratified,Incomplete priors,0.903
+HEK293T GW*,Pooled,Complete priors,0.777
+HEK293T GW*,Pooled,Incomplete priors,0.931
+HEK293T GW*,Stratified,Complete priors,0.905
+HEK293T GW*,Stratified,Incomplete priors,0.897
+CD4+ T cells (pre-reg.),Pooled,Complete priors,0.905
+CD4+ T cells (pre-reg.),Pooled,Incomplete priors,0.871
+CD4+ T cells (pre-reg.),Stratified,Complete priors,0.905
+CD4+ T cells (pre-reg.),Stratified,Incomplete priors,0.868

@@ -1,0 +1,66 @@
+
+=== K562 GW ===
+
+=== HCT116 GW* ===
+/Users/bioguo/route1/code/analysis/a1_response_power_ntc.py:122: RuntimeWarning: invalid value encountered in divide
+  kd = np.where(basal >= cc.MIN_BASAL, 1.0 - np.expm1(pert) / np.expm1(basal), np.nan)
+
+=== HEK293T GW* ===
+Module A1: Sparse response detection power & X-Atlas paired NTC regression
+
+### K562 GW (n_targets=7684, n_ntc=514)
+  Mode=no_ntc_reg: ceiling<=0.5=0.707, med=0.318 (ess=0.668, noness=0.268)
+    stat=L2     det=0.342 | KD+resp=0.332 KD+noresp=0.616 | ess_det=0.763 noness_det=0.209 | resp_ceil>0.5=0.852 | mult_med=1.24
+    stat=top50  det=0.311 | KD+resp=0.302 KD+noresp=0.646 | ess_det=0.690 noness_det=0.191 | resp_ceil>0.5=0.886 | mult_med=1.28
+    stat=top100 det=0.333 | KD+resp=0.323 KD+noresp=0.625 | ess_det=0.725 noness_det=0.208 | resp_ceil>0.5=0.862 | mult_med=1.26
+    stat=ztop50 det=0.340 | KD+resp=0.331 KD+noresp=0.618 | ess_det=0.734 noness_det=0.216 | resp_ceil>0.5=0.826 | mult_med=1.41
+    Synthetic power (1% FPR, s genes x delta log1p-CP10K):
+      delta=0.1: s=10:L2=0.01/t50=0.02/z50=0.15 | s=25:L2=0.03/t50=0.03/z50=0.55 | s=50:L2=0.04/t50=0.10/z50=0.72 | s=200:L2=0.61/t50=0.34/z50=0.94
+      delta=0.2: s=10:L2=0.04/t50=0.18/z50=0.79 | s=25:L2=0.23/t50=0.69/z50=0.96 | s=50:L2=0.67/t50=0.87/z50=0.96 | s=200:L2=0.98/t50=0.94/z50=1.00
+      delta=0.3: s=10:L2=0.20/t50=0.71/z50=0.95 | s=25:L2=0.68/t50=0.91/z50=0.99 | s=50:L2=0.90/t50=0.96/z50=0.99 | s=200:L2=1.00/t50=0.97/z50=1.00
+      delta=0.5: s=10:L2=0.77/t50=0.98/z50=1.00 | s=25:L2=0.96/t50=0.98/z50=0.99 | s=50:L2=0.97/t50=0.99/z50=1.00 | s=200:L2=1.00/t50=1.00/z50=1.00
+
+### HCT116 GW* (n_targets=10812, n_ntc=1011)
+  Mode=no_ntc_reg: ceiling<=0.5=0.850, med=0.248 (ess=0.481, noness=0.219)
+    stat=L2     det=0.088 | KD+resp=0.084 KD+noresp=0.671 | ess_det=0.358 noness_det=0.034 | resp_ceil>0.5=0.993 | mult_med=1.96
+    stat=top50  det=0.103 | KD+resp=0.097 KD+noresp=0.658 | ess_det=0.366 noness_det=0.051 | resp_ceil>0.5=0.901 | mult_med=1.35
+    stat=top100 det=0.117 | KD+resp=0.109 KD+noresp=0.646 | ess_det=0.410 noness_det=0.058 | resp_ceil>0.5=0.902 | mult_med=1.36
+    stat=ztop50 det=0.134 | KD+resp=0.124 KD+noresp=0.631 | ess_det=0.435 noness_det=0.075 | resp_ceil>0.5=0.802 | mult_med=1.54
+    Synthetic power (1% FPR, s genes x delta log1p-CP10K):
+      delta=0.1: s=10:L2=0.01/t50=0.02/z50=0.62 | s=25:L2=0.01/t50=0.02/z50=0.83 | s=50:L2=0.01/t50=0.04/z50=0.94 | s=200:L2=0.15/t50=0.18/z50=0.98
+      delta=0.2: s=10:L2=0.01/t50=0.09/z50=0.91 | s=25:L2=0.03/t50=0.47/z50=0.99 | s=50:L2=0.14/t50=0.66/z50=0.99 | s=200:L2=0.80/t50=0.85/z50=1.00
+      delta=0.3: s=10:L2=0.03/t50=0.45/z50=0.97 | s=25:L2=0.18/t50=0.81/z50=1.00 | s=50:L2=0.52/t50=0.88/z50=0.99 | s=200:L2=0.90/t50=0.93/z50=1.00
+      delta=0.5: s=10:L2=0.23/t50=0.86/z50=0.99 | s=25:L2=0.72/t50=0.97/z50=1.00 | s=50:L2=0.89/t50=0.98/z50=1.00 | s=200:L2=0.98/t50=0.99/z50=1.00
+  Mode=with_ntc_reg: ceiling<=0.5=0.879, med=0.207 (ess=0.450, noness=0.185)
+    stat=L2     det=0.147 | KD+resp=0.138 KD+noresp=0.617 | ess_det=0.500 noness_det=0.077 | resp_ceil>0.5=0.807 | mult_med=1.24
+    stat=top50  det=0.097 | KD+resp=0.091 KD+noresp=0.664 | ess_det=0.345 noness_det=0.048 | resp_ceil>0.5=0.897 | mult_med=1.28
+    stat=top100 det=0.114 | KD+resp=0.106 KD+noresp=0.648 | ess_det=0.403 noness_det=0.057 | resp_ceil>0.5=0.889 | mult_med=1.28
+    stat=ztop50 det=0.151 | KD+resp=0.138 KD+noresp=0.617 | ess_det=0.461 noness_det=0.090 | resp_ceil>0.5=0.723 | mult_med=1.57
+    Synthetic power (1% FPR, s genes x delta log1p-CP10K):
+      delta=0.1: s=10:L2=0.01/t50=0.02/z50=0.65 | s=25:L2=0.02/t50=0.02/z50=0.85 | s=50:L2=0.04/t50=0.04/z50=0.96 | s=200:L2=0.58/t50=0.18/z50=0.98
+      delta=0.2: s=10:L2=0.04/t50=0.09/z50=0.93 | s=25:L2=0.27/t50=0.46/z50=0.99 | s=50:L2=0.57/t50=0.66/z50=0.99 | s=200:L2=0.95/t50=0.85/z50=1.00
+      delta=0.3: s=10:L2=0.23/t50=0.43/z50=0.98 | s=25:L2=0.64/t50=0.80/z50=1.00 | s=50:L2=0.84/t50=0.88/z50=0.99 | s=200:L2=0.98/t50=0.93/z50=1.00
+      delta=0.5: s=10:L2=0.66/t50=0.85/z50=0.99 | s=25:L2=0.93/t50=0.96/z50=1.00 | s=50:L2=0.98/t50=0.98/z50=1.00 | s=200:L2=1.00/t50=0.99/z50=1.00
+
+### HEK293T GW* (n_targets=10835, n_ntc=1018)
+  Mode=no_ntc_reg: ceiling<=0.5=0.654, med=0.392 (ess=0.518, noness=0.368)
+    stat=L2     det=0.028 | KD+resp=0.023 KD+noresp=0.715 | ess_det=0.084 noness_det=0.017 | resp_ceil>0.5=1.000 | mult_med=nan
+    stat=top50  det=0.058 | KD+resp=0.051 KD+noresp=0.688 | ess_det=0.186 noness_det=0.032 | resp_ceil>0.5=0.984 | mult_med=1.66
+    stat=top100 det=0.048 | KD+resp=0.041 KD+noresp=0.697 | ess_det=0.151 noness_det=0.027 | resp_ceil>0.5=1.000 | mult_med=nan
+    stat=ztop50 det=0.115 | KD+resp=0.101 KD+noresp=0.638 | ess_det=0.373 noness_det=0.064 | resp_ceil>0.5=0.844 | mult_med=1.56
+    Synthetic power (1% FPR, s genes x delta log1p-CP10K):
+      delta=0.1: s=10:L2=0.00/t50=0.01/z50=0.73 | s=25:L2=0.00/t50=0.01/z50=0.86 | s=50:L2=0.01/t50=0.07/z50=0.94 | s=200:L2=0.01/t50=0.20/z50=0.99
+      delta=0.2: s=10:L2=0.03/t50=0.13/z50=0.95 | s=25:L2=0.03/t50=0.53/z50=0.98 | s=50:L2=0.02/t50=0.71/z50=0.99 | s=200:L2=0.43/t50=0.88/z50=0.99
+      delta=0.3: s=10:L2=0.01/t50=0.54/z50=0.98 | s=25:L2=0.03/t50=0.83/z50=1.00 | s=50:L2=0.13/t50=0.94/z50=1.00 | s=200:L2=0.80/t50=0.94/z50=1.00
+      delta=0.5: s=10:L2=0.06/t50=0.90/z50=0.99 | s=25:L2=0.30/t50=0.97/z50=1.00 | s=50:L2=0.67/t50=0.98/z50=1.00 | s=200:L2=0.98/t50=0.99/z50=1.00
+  Mode=with_ntc_reg: ceiling<=0.5=0.915, med=0.257 (ess=0.403, noness=0.243)
+    stat=L2     det=0.126 | KD+resp=0.112 KD+noresp=0.626 | ess_det=0.466 noness_det=0.058 | resp_ceil>0.5=0.660 | mult_med=1.41
+    stat=top50  det=0.120 | KD+resp=0.109 KD+noresp=0.630 | ess_det=0.408 noness_det=0.063 | resp_ceil>0.5=0.673 | mult_med=1.54
+    stat=top100 det=0.131 | KD+resp=0.119 KD+noresp=0.620 | ess_det=0.456 noness_det=0.067 | resp_ceil>0.5=0.635 | mult_med=1.46
+    stat=ztop50 det=0.141 | KD+resp=0.125 KD+noresp=0.614 | ess_det=0.453 noness_det=0.079 | resp_ceil>0.5=0.580 | mult_med=1.68
+    Synthetic power (1% FPR, s genes x delta log1p-CP10K):
+      delta=0.1: s=10:L2=0.01/t50=0.07/z50=0.77 | s=25:L2=0.04/t50=0.33/z50=0.88 | s=50:L2=0.17/t50=0.50/z50=0.95 | s=200:L2=0.69/t50=0.69/z50=0.99
+      delta=0.2: s=10:L2=0.09/t50=0.67/z50=0.96 | s=25:L2=0.43/t50=0.86/z50=0.98 | s=50:L2=0.74/t50=0.92/z50=0.99 | s=200:L2=0.96/t50=0.95/z50=0.99
+      delta=0.3: s=10:L2=0.40/t50=0.86/z50=0.98 | s=25:L2=0.81/t50=0.96/z50=1.00 | s=50:L2=0.94/t50=0.99/z50=1.00 | s=200:L2=0.99/t50=0.99/z50=1.00
+      delta=0.5: s=10:L2=0.82/t50=0.97/z50=0.99 | s=25:L2=0.95/t50=0.99/z50=1.00 | s=50:L2=0.98/t50=0.99/z50=1.00 | s=200:L2=1.00/t50=1.00/z50=1.00
+

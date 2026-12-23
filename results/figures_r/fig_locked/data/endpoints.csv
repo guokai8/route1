@@ -1,0 +1,9 @@
+subset,method,marg,low,low_lo,low_hi,info
+All targets,Standard,0.89,0.882,0.86,0.902,0.0
+All targets,+ model confidence,0.907,0.911,0.892,0.929,0.012
+All targets,Reliability-aware,0.902,0.958,0.944,0.97,0.122
+All targets,Γ = 2,0.945,0.985,0.977,0.992,0.108
+Triaged (ρ̃ > 0.1),Standard,0.913,0.838,0.804,0.87,0.0
+Triaged (ρ̃ > 0.1),+ model confidence,0.895,0.823,0.789,0.857,0.023
+Triaged (ρ̃ > 0.1),Reliability-aware,0.88,0.904,0.877,0.929,0.218
+Triaged (ρ̃ > 0.1),Γ = 2,0.944,0.966,0.95,0.981,0.171

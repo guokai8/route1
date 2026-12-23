@@ -21,7 +21,7 @@ SUPP = SUB / "supplementary"
 
 
 def word_count(txt: str) -> int:
-    return len(re.findall(r"\b[\w'-]+\b", txt))
+    return len(txt.split())
 
 
 def main() -> int:

@@ -1,0 +1,39 @@
+Zhu D1_Rest Primary Human CD4+ T cells UNBLINDED | SHA-256=ff0ee29ee7007ed4dcdbd6cb24360e8e66d64ac61ce815cf860b8443eed9c389
+P=1037, B=648 (comp=59), T=907 (comp=84, triaged=130)
+Measured clone-disjoint rho_trbc median=0.047 (random-half rho_rand median=0.280)
+Linear model median r on T=0.096 | Spearman(rho_tilde, rho_trbc)=0.117
+
+### ALL (n=907, comp=84, incomp=823)
+Method              Marginal    Low1/3      Comp    Incomp  Info<0.8    MedU   AUGRC
+SCP                    0.870     0.901     0.917     0.865     0.000   1.109   0.457
+NCP-model              0.883     0.921     0.929     0.878     0.000   1.125   0.455
+NCP-nocell             0.874     0.907     0.905     0.871     0.000   1.120   0.456
+Mond-prior             0.871     0.907     0.905     0.868     0.000   1.120   0.457
+Rob2-prior             0.953     0.960     1.000     0.948     0.000   1.216   0.458
+Mond-scale-prior       0.886     0.917     0.964     0.878     0.000   1.129   0.457
+  Select model_pool  : FDP=0.500 power=0.024 n=22 | comp FDP=1.000 (n=3) | incomp FDP=0.421 (n=19)
+  Select nocell_pool : FDP=0.000 power=0.000 n=0 | comp FDP=nan (n=0) | incomp FDP=nan (n=0)
+  Select nocell_mond : FDP=0.000 power=0.000 n=0 | comp FDP=nan (n=0) | incomp FDP=nan (n=0)
+
+### TRIAGED (rho_tilde>0.1) (n=130, comp=50, incomp=80)
+Method              Marginal    Low1/3      Comp    Incomp  Info<0.8    MedU   AUGRC
+SCP                    0.915     0.953     0.960     0.887     0.000   1.144   0.460
+NCP-model              0.938     0.977     0.980     0.912     0.000   1.164   0.451
+NCP-nocell             0.885     0.930     0.920     0.863     0.000   1.120   0.456
+Mond-prior             0.908     0.930     0.980     0.863     0.000   1.141   0.462
+Rob2-prior             0.977     1.000     1.000     0.963     0.000   1.279   0.459
+Mond-scale-prior       0.892     0.953     0.920     0.875     0.000   1.152   0.454
+  Select model_pool  : FDP=0.429 power=0.057 n=7 | comp FDP=0.333 (n=3) | incomp FDP=0.500 (n=4)
+  Select nocell_pool : FDP=0.455 power=0.343 n=44 | comp FDP=0.333 (n=21) | incomp FDP=0.565 (n=23)
+  Select nocell_mond : FDP=0.452 power=0.329 n=42 | comp FDP=0.346 (n=26) | incomp FDP=0.625 (n=16)
+
+### E5 Cross-donor ceiling validation (D1_Rest vs D2_Rest)
+  clone_disjoint_TRBC   : n=1578 slope=0.496 r=0.481 med_exp=0.000 med_obs=0.038 frac>exp+0.05=0.245 frac<exp-0.15=0.112
+  random_half_inflated  : n=1578 slope=0.143 r=0.217 med_exp=0.313 med_obs=0.038 frac>exp+0.05=0.017 frac<exp-0.15=0.749
+
+### PRE-SPECIFIED ENDPOINTS
+  [FAIL] E1 Spearman(rho_tilde, rho_trbc) >= 0.35: 0.117
+  [PASS] E2 Mond-prior marg>=0.87 & both strata>=0.85: marg=0.871, comp=0.905, incomp=0.868
+  [FAIL] E3 Triaged Mond-prior low1/3>=0.85 & >=SCP+0.03: 0.930 vs SCP 0.953
+  [FAIL] E4 Mond-select FDP<=0.25 (all & strata) & pow>=2x model: FDP=0.000 (comp=nan, incomp=nan), pow=0.000 vs 0.024
+  [FAIL] E5 Cross-donor TRBC ceiling slope in [0.75, 1.15]: slope=0.496 (rand_half slope=0.143)

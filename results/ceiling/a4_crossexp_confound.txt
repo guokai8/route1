@@ -1,0 +1,9 @@
+Cross-experiment ceiling confounding & essentiality checks (n=1,845 shared K562 targets)
+  Spearman(resid, n_cells_ess) = -0.1361 (p=4.41e-09, n=1845)
+  Spearman(resid, n_cells_gw) = -0.0143 (p=5.38e-01, n=1845)
+  Spearman(resid, knockdown) = -0.1678 (p=4.03e-13, n=1845)
+  [expected<=0.2] Spearman(resid, n_cells_gw) = 0.0161 (n=493)
+  [expected>0.5] Spearman(resid, n_cells_gw) = -0.1013 (n=761)
+  Common strong-response genes (>=3/4 Weissman lines rho>0.25): n=1333
+  HCT116 GW*: K562-ess det=0.358 (n=1790) | common-ess det=0.490 (n=1276) | other det=0.034 (n=9536)
+  HEK293T GW*: K562-ess det=0.084 (n=1786) | common-ess det=0.122 (n=1274) | other det=0.016 (n=9561)

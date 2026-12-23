@@ -1,0 +1,24 @@
+type,screen,model,rho_s,cov_std,cov_rel,pow_std,pow_rel,fdr_rel,guarantee
+"CRISPRi, single gene",K562,Linear,0.7908950122277171,0.767,0.882,0.104,0.766,0.194,finite-sample
+"CRISPRi, single gene",RPE1,Linear,0.6907687416255313,0.761,0.828,0.092,0.765,0.189,finite-sample
+"CRISPRi, single gene",HepG2,Linear,0.8019523988749148,0.784,0.878,0.103,0.761,0.183,finite-sample
+"CRISPRi, single gene",Jurkat,Linear,0.7400423352893185,0.783,0.852,0.072,0.656,0.214,finite-sample
+"CRISPRi, single gene",HCT116*,Linear,0.6762049088135418,0.852,0.903,0.091,0.707,0.21,finite-sample
+"CRISPRi, single gene",HEK293T*,Linear,0.6600349873129276,0.834,0.885,0.087,0.731,0.208,finite-sample
+"CRISPRi, single gene",K562,GEARS,0.606,0.804,0.87,0.746,0.873,0.203,finite-sample
+"CRISPRi, single gene",K562,scGPT,0.551,0.86,0.902,0.155,0.642,0.203,finite-sample
+"CRISPRi, single gene",K562 GW,scGPT-emb MLP,0.581,0.866,0.906,0.018,0.528,0.164,finite-sample
+"CRISPRi, single gene",CD4+ T cells (pre-reg.),Linear,0.117,0.901,0.907,0.024,0.0,0.0,finite-sample
+"CRISPRa, combinatorial",Norman (random split),Mean,0.08,0.798,0.833,0.0,0.453,0.178,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (random split),Additive,0.31,0.807,0.84,0.791,0.813,0.185,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (random split),Linear,0.38,0.784,0.863,0.14,0.414,0.163,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (random split),GEARS,0.47,0.787,0.777,0.844,0.881,0.181,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (gene split),Mean,0.1,0.804,0.833,0.0,0.436,0.157,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (gene split),Additive,0.22,0.81,0.853,0.522,0.565,0.158,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (gene split),Linear,0.22,0.809,0.897,0.093,0.422,0.162,none (training-pool calibration)
+"CRISPRa, combinatorial",Norman (gene split),GEARS,0.37,0.77,0.876,0.742,0.692,0.169,none (training-pool calibration)
+Chemical,sci-Plex3,Mean,0.49,0.886,0.943,0.007,0.521,0.163,finite-sample
+Chemical,sci-Plex3,Same target,0.47,0.901,0.964,0.181,0.57,0.183,finite-sample
+Chemical,sci-Plex3,Other lines,0.6,0.843,0.913,0.521,0.66,0.184,finite-sample
+Chemical,Tahoe-100M,Mean,0.15,0.892,0.917,0.023,0.091,0.076,asymptotic (grouped pooling)
+Chemical,Tahoe-100M,Other lines,0.75,0.69,0.908,0.09,0.732,0.166,asymptotic (grouped pooling)
