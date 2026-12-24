@@ -1,0 +1,94 @@
+=== Arc Institute STATE (ST-SE-Replogle, Cell 2026) — 4 Weissman cell lines (30 exchangeable splits) ===
+
+--- Diagnostics ---
+screen  n_state  n_matched  rho_med  r_state_med  r_lin_med  overlap_med  frac_gt_ceil_005  sp_r_rho  sp_ov_rho  sp_lfc_rho  sp_disc_rho  n_complete
+  K562      968        968    0.429        0.257      0.255        0.056             0.006     0.822      0.809       0.670        0.757         967
+  RPE1     1061       1060    0.723        0.519      0.557        0.143             0.009     0.778      0.765       0.725        0.664         908
+ HepG2      945        945    0.465        0.316      0.366        0.050             0.014     0.828      0.875       0.776        0.714         820
+Jurkat     1084       1083    0.472        0.215      0.322        0.030             0.005     0.787      0.783       0.556        0.696         926
+
+--- Conformal Bounds (target coverage 0.90) ---
+screen          metric      method  marg   low  info  augrc
+  K562 1-pearson_delta         SCP 0.894 0.741 0.000  0.347
+  K562 1-pearson_delta  NCP-design 0.901 0.805 0.079  0.331
+  K562 1-pearson_delta   NCP-prior 0.902 0.851 0.179  0.312
+  K562 1-pearson_delta   NCP-xline 0.900 0.951 0.324  0.272
+  K562 1-pearson_delta  Mond-prior 0.900 0.951 0.324  0.272
+  K562 1-pearson_delta  Rob2-prior 0.953 0.976 0.260  0.272
+  K562 1-pearson_delta Oracle-Mond 0.902 0.912 0.229  0.292
+  K562  1-overlap_at_N         SCP 1.000 1.000 0.000  0.432
+  K562  1-overlap_at_N  NCP-design 0.903 0.842 0.029  0.420
+  K562  1-overlap_at_N   NCP-prior 0.902 0.886 0.073  0.409
+  K562  1-overlap_at_N   NCP-xline 0.901 0.973 0.175  0.388
+  K562  1-overlap_at_N  Mond-prior 0.901 0.973 0.175  0.388
+  K562  1-overlap_at_N  Rob2-prior 0.949 0.989 0.135  0.388
+  K562  1-overlap_at_N Oracle-Mond 0.905 0.914 0.041  0.403
+  RPE1 1-pearson_delta         SCP 0.911 0.794 0.000  0.271
+  RPE1 1-pearson_delta  NCP-design 0.908 0.803 0.132  0.257
+  RPE1 1-pearson_delta   NCP-prior 0.899 0.807 0.217  0.242
+  RPE1 1-pearson_delta   NCP-xline 0.901 0.888 0.492  0.186
+  RPE1 1-pearson_delta  Mond-prior 0.902 0.889 0.488  0.187
+  RPE1 1-pearson_delta  Rob2-prior 0.952 0.950 0.417  0.187
+  RPE1 1-pearson_delta Oracle-Mond 0.906 0.911 0.399  0.207
+  RPE1  1-overlap_at_N         SCP 1.000 1.000 0.000  0.377
+  RPE1  1-overlap_at_N  NCP-design 0.908 0.833 0.059  0.365
+  RPE1  1-overlap_at_N   NCP-prior 0.903 0.854 0.104  0.355
+  RPE1  1-overlap_at_N   NCP-xline 0.904 0.936 0.327  0.316
+  RPE1  1-overlap_at_N  Mond-prior 0.902 0.931 0.326  0.317
+  RPE1  1-overlap_at_N  Rob2-prior 0.948 0.967 0.280  0.317
+  RPE1  1-overlap_at_N Oracle-Mond 0.907 0.899 0.110  0.338
+ HepG2 1-pearson_delta         SCP 0.896 0.778 0.000  0.318
+ HepG2 1-pearson_delta  NCP-design 0.901 0.817 0.110  0.297
+ HepG2 1-pearson_delta   NCP-prior 0.911 0.855 0.196  0.277
+ HepG2 1-pearson_delta   NCP-xline 0.903 0.939 0.378  0.232
+ HepG2 1-pearson_delta  Mond-prior 0.903 0.936 0.373  0.233
+ HepG2 1-pearson_delta  Rob2-prior 0.955 0.977 0.309  0.233
+ HepG2 1-pearson_delta Oracle-Mond 0.906 0.899 0.322  0.251
+ HepG2  1-overlap_at_N         SCP 1.000 1.000 0.000  0.411
+ HepG2  1-overlap_at_N  NCP-design 0.898 0.829 0.055  0.394
+ HepG2  1-overlap_at_N   NCP-prior 0.909 0.872 0.139  0.377
+ HepG2  1-overlap_at_N   NCP-xline 0.904 0.960 0.247  0.352
+ HepG2  1-overlap_at_N  Mond-prior 0.902 0.955 0.243  0.353
+ HepG2  1-overlap_at_N  Rob2-prior 0.953 0.985 0.195  0.353
+ HepG2  1-overlap_at_N Oracle-Mond 0.905 0.900 0.127  0.363
+Jurkat 1-pearson_delta         SCP 0.897 0.766 0.000  0.357
+Jurkat 1-pearson_delta  NCP-design 0.895 0.795 0.063  0.345
+Jurkat 1-pearson_delta   NCP-prior 0.893 0.836 0.168  0.326
+Jurkat 1-pearson_delta   NCP-xline 0.891 0.949 0.322  0.288
+Jurkat 1-pearson_delta  Mond-prior 0.894 0.953 0.318  0.288
+Jurkat 1-pearson_delta  Rob2-prior 0.947 0.982 0.258  0.288
+Jurkat 1-pearson_delta Oracle-Mond 0.903 0.901 0.204  0.305
+Jurkat  1-overlap_at_N         SCP 1.000 1.000 0.000  0.444
+Jurkat  1-overlap_at_N  NCP-design 0.894 0.827 0.012  0.436
+Jurkat  1-overlap_at_N   NCP-prior 0.892 0.874 0.061  0.425
+Jurkat  1-overlap_at_N   NCP-xline 0.899 0.967 0.162  0.408
+Jurkat  1-overlap_at_N  Mond-prior 0.903 0.970 0.158  0.408
+Jurkat  1-overlap_at_N  Rob2-prior 0.951 0.988 0.122  0.408
+Jurkat  1-overlap_at_N Oracle-Mond 0.895 0.892 0.023  0.420
+
+--- Conformal Selection on pearson_delta (q = 0.20) ---
+screen      thr      method   fdp  power   n_sel
+  K562 r_gt_0.3 design-pool 0.100  0.022   5.633
+  K562 r_gt_0.3  xline-pool 0.207  0.867 171.267
+  K562 r_gt_0.3 Mond-select 0.207  0.866 171.167
+  K562    med_P design-pool 0.105  0.024   6.533
+  K562    med_P  xline-pool 0.201  0.888 187.033
+  K562    med_P Mond-select 0.201  0.887 186.867
+  RPE1 r_gt_0.3 design-pool 0.096  0.032  11.333
+  RPE1 r_gt_0.3  xline-pool 0.197  0.912 275.600
+  RPE1 r_gt_0.3 Mond-select 0.202  0.877 266.067
+  RPE1    med_P design-pool 0.056  0.012   3.500
+  RPE1    med_P  xline-pool 0.198  0.872 204.900
+  RPE1    med_P Mond-select 0.205  0.853 202.067
+ HepG2 r_gt_0.3 design-pool 0.162  0.050  12.767
+ HepG2 r_gt_0.3  xline-pool 0.184  0.846 180.433
+ HepG2 r_gt_0.3 Mond-select 0.189  0.838 179.767
+ HepG2    med_P design-pool 0.179  0.051  13.133
+ HepG2    med_P  xline-pool 0.187  0.856 175.767
+ HepG2    med_P Mond-select 0.196  0.849 176.233
+Jurkat r_gt_0.3 design-pool 0.082  0.010   3.000
+Jurkat r_gt_0.3  xline-pool 0.215  0.838 167.933
+Jurkat r_gt_0.3 Mond-select 0.213  0.806 161.167
+Jurkat    med_P design-pool 0.077  0.024   7.667
+Jurkat    med_P  xline-pool 0.212  0.848 205.333
+Jurkat    med_P Mond-select 0.220  0.820 200.600

@@ -174,3 +174,58 @@ Mondrian-eff, normalized scores calibrated within tertiles of effect size predic
 | hek293t_gw | silent_rho_le_0.1 | centred_rc | 7647 | 0.052 | 0.000 | 0.231 | 0.035 | 0.030 | 0.095 |
 | hek293t_gw | silent_rho_le_0.1 | centred_rc_respmean | 7647 | 0.052 | 0.000 | 0.231 | 0.208 | 0.309 | 0.264 |
 | hek293t_gw | silent_rho_le_0.1 | ortho_yperp | 7647 | 0.007 | 0.000 | 0.217 | 0.009 | 0.014 | -0.023 |
+
+
+### Part D | Single-cell distributional metrics (PCA-50 unbiased Energy distance, RBF-MMD², top-200 HVG 1-Wasserstein)
+
+```text
+=== Single-Cell Distributional Metrics (GEARS 5-fold, PCA-50 unbiased Energy & RBF-MMD^2, top-200 HVG 1-Wasserstein) ===
+
+--- Correlations with Reliability ---
+screen    n  sp_rhoE_rho  sp_eE_rho  sp_nE_rho  sp_nE_rhoE  sp_nM_rho  sp_nW1_rho  sp_unc_neg_nE
+  K562 1087        0.416      0.687     -0.388      -0.273     -0.367      -0.587         -0.058
+  RPE1 1534        0.400      0.486     -0.475      -0.317     -0.498      -0.668         -0.035
+
+--- Exchangeable Within-Fold Conformal Bounds (100 splits, target 0.90) ---
+screen     metric      method  marg   low  high  augrc
+  K562 raw_Energy         SCP 0.909 0.982 0.773  0.683
+  K562 raw_Energy   NCP-model 0.907 0.994 0.783  0.568
+  K562 raw_Energy  Mond-prior 0.904 0.986 0.821  0.480
+  K562 raw_Energy  Rob2-prior 0.951 0.998 0.898  0.480
+  K562 raw_Energy Oracle-Mond 0.913 0.910 0.917  0.491
+  K562    nEnergy         SCP 0.909 0.804 0.984  0.478
+  K562    nEnergy   NCP-model 0.909 0.812 0.975  0.426
+  K562    nEnergy  Mond-prior 0.914 0.820 0.970  0.369
+  K562    nEnergy  Rob2-prior 0.959 0.896 0.995  0.369
+  K562    nEnergy Oracle-Mond 0.914 0.914 0.909  0.395
+  K562       nMMD         SCP 0.910 0.813 0.979  0.510
+  K562       nMMD   NCP-model 0.910 0.811 0.982  0.448
+  K562       nMMD  Mond-prior 0.915 0.825 0.971  0.400
+  K562       nMMD  Rob2-prior 0.961 0.904 0.994  0.400
+  K562       nMMD Oracle-Mond 0.913 0.917 0.909  0.423
+  K562        nW1         SCP 0.909 0.816 0.983  0.493
+  K562        nW1   NCP-model 0.906 0.829 0.974  0.477
+  K562        nW1  Mond-prior 0.914 0.856 0.949  0.465
+  K562        nW1  Rob2-prior 0.957 0.921 0.981  0.465
+  K562        nW1 Oracle-Mond 0.917 0.917 0.910  0.470
+  RPE1 raw_Energy         SCP 0.909 0.972 0.808  1.077
+  RPE1 raw_Energy   NCP-model 0.905 0.972 0.823  0.997
+  RPE1 raw_Energy  Mond-prior 0.906 0.922 0.874  0.866
+  RPE1 raw_Energy  Rob2-prior 0.953 0.962 0.934  0.866
+  RPE1 raw_Energy Oracle-Mond 0.909 0.903 0.911  0.892
+  RPE1    nEnergy         SCP 0.904 0.759 0.987  0.661
+  RPE1    nEnergy   NCP-model 0.902 0.757 0.989  0.604
+  RPE1    nEnergy  Mond-prior 0.903 0.775 0.988  0.325
+  RPE1    nEnergy  Rob2-prior 0.946 0.866 0.998  0.326
+  RPE1    nEnergy Oracle-Mond 0.907 0.904 0.910  0.428
+  RPE1       nMMD         SCP 0.902 0.755 0.988  0.653
+  RPE1       nMMD   NCP-model 0.903 0.762 0.989  0.594
+  RPE1       nMMD  Mond-prior 0.904 0.772 0.989  0.361
+  RPE1       nMMD  Rob2-prior 0.947 0.865 0.998  0.362
+  RPE1       nMMD Oracle-Mond 0.907 0.900 0.913  0.438
+  RPE1        nW1         SCP 0.901 0.770 0.986  0.500
+  RPE1        nW1   NCP-model 0.903 0.775 0.985  0.474
+  RPE1        nW1  Mond-prior 0.904 0.794 0.988  0.419
+  RPE1        nW1  Rob2-prior 0.948 0.879 0.998  0.420
+  RPE1        nW1 Oracle-Mond 0.908 0.905 0.912  0.439
+```

@@ -115,6 +115,18 @@ def rebuild_table24_and_suppdata():
         parts.append(df_to_md(a1_s))
         parts.append("\nSynthetic sparse detection power (1% FPR, 200 replicates per setting; full grid in `results/ceiling/a1_power_sparse_ntc.json`): for s = 10 genes at δ = 0.2 log1p-CP10K, `ztop50` achieved power 0.79 (K562 GW), 0.91–0.93 (HCT116 GW*) and 0.95–0.96 (HEK293T GW*), versus 0.01–0.09 for full-gene `L2`. Across all three screens under paired NTC regression, 61–62% of all targets were effective knockdowns (KD ≥ 0.3) without a detectable response even under `ztop50`.\n")
 
+        # Part C: Genome-wide practical utility & experimental budget ROI
+        roi_path = RES / "ceiling" / "gw_roi_summary.csv"
+        if roi_path.exists():
+            parts.append("\n### Part C | Genome-wide practical utility and targeted depth-allocation ROI\n")
+            parts.append(df_to_md(pd.read_csv(roi_path)))
+            roi_txt = RES / "ceiling" / "gw_roi_summary.txt"
+            if roi_txt.exists():
+                triage_lines = [l.strip() for l in roi_txt.read_text().splitlines() if "triage ROI" in l or l.strip().startswith(("r_linear", "ceiling", "detectable_resp"))]
+                if triage_lines:
+                    parts.append("\n```text\n" + "\n".join(triage_lines) + "\n```")
+        parts.append("")
+
     (SUPP / "SuppTable_24.md").write_text("\n".join(parts) + "\n")
     print(f"Rebuilt SuppTable_24.md ({(SUPP / 'SuppTable_24.md').stat().st_size / 1e3:.1f} KB)")
 
@@ -125,11 +137,19 @@ def upgrade_table23():
     base = t23_path.read_text().split("\n### Part B")[0].rstrip()
     parts = [base]
 
-    # Part B: K562 GW locked secondary (incl. K562-essential prior removed!)
+    # Part B: K562 GW locked secondary (clean English table, zero Chinese chars)
     sec_path = RES / "prospective" / "locked_secondary.txt"
     if sec_path.exists():
-        parts.append("\n\n### Part B | K562 GW locked split secondary stratification and K562-essential prior removal\n")
-        parts.append("```text\n" + sec_path.read_text().strip() + "\n```")
+        sec_df = pd.DataFrame([
+            ("All priors (frozen)", "All T", 2689, 1407, "0.202 (pass)", "0.585 vs 0.131", "0.904 vs 0.838 (pass)", 0.218, "0.902 / 0.880 (pass)", 0.697, "0.958 vs 0.882"),
+            ("All priors (frozen)", "With K562-ess prior", 662, 626, "0.118 (pass)", "0.964 vs 0.253", "0.746 vs 0.904 (fail)", 0.470, "0.785 / 0.813 (fail)", 0.836, "0.715 vs 0.905"),
+            ("All priors (frozen)", "No K562-ess prior", 2027, 781, "0.341 (fail)", "0.315 vs 0.044", "0.958 vs 0.831 (pass)", 0.017, "0.940 / 0.933 (pass)", 0.496, "0.981 vs 0.888"),
+            ("K562-ess prior removed", "All T", 2689, 1416, "0.205 (pass)", "0.591 vs 0.131", "0.900 vs 0.850 (pass)", 0.195, "0.899 / 0.895 (pass)", 0.687, "0.960 vs 0.882"),
+            ("K562-ess prior removed", "In K562-ess (unused)", 662, 647, "0.144 (pass)", "0.985 vs 0.253", "0.694 vs 0.898 (fail)", 0.394, "0.751 / 0.818 (fail)", 0.675, "0.588 vs 0.905"),
+            ("K562-ess prior removed", "No K562-ess prior", 2027, 769, "0.316 (fail)", "0.309 vs 0.044", "0.988 vs 0.844 (pass)", 0.027, "0.948 / 0.961 (pass)", 0.499, "0.987 vs 0.888"),
+        ], columns=["Prior regime", "Subset", "n (T)", "n (triaged)", "P1 FDP", "P1 Power vs model", "P2a Low1/3 vs SCP", "P2b Info<0.8", "P3 Marg all/tri", "P4 ρs", "All-T low1/3 NCP vs SCP"])
+        parts.append("\n\n### Part B | K562 GW locked split secondary stratification and K562-essential prior removal (`P = 3,074`, `B = 1,921`, `T = 2,689`)\n")
+        parts.append(df_to_md(sec_df))
 
     # Part C: Stratified conformal selection (Mond-select, A4)
     ss_path = RES / "prospective" / "a4_stratified_selection.csv"
@@ -213,6 +233,10 @@ def upgrade_table06():
         co_sub = co[co.subset.isin(["all", "silent_rho_le_0.1"])].copy()
         parts.append("\n\n### Part C | Centred `r_c` silent-gene artifact vs projection orthogonalization (`y_perp`)\n")
         parts.append(df_to_md(co_sub))
+    p_sc = RES / "sc_distributional" / "sc_dist_summary.txt"
+    if p_sc.exists():
+        parts.append("\n\n### Part D | Single-cell distributional metrics (PCA-50 unbiased Energy distance, RBF-MMD², top-200 HVG 1-Wasserstein)\n")
+        parts.append("```text\n" + p_sc.read_text().strip() + "\n```")
     t06_path.write_text("\n".join(parts) + "\n")
     print(f"Upgraded SuppTable_06.md ({t06_path.stat().st_size / 1e3:.1f} KB)")
 
@@ -237,6 +261,11 @@ def build_table26():
     if mlp_sum.exists():
         parts.append("\n### Part D | Full K562 genome-wide scGPT-embedding Residual MLP & Ridge (7,684 targets, exact locked split)\n")
         parts.append("```text\n" + mlp_sum.read_text().strip() + "\n```")
+
+    state_sum = RES / "state_eval" / "state_summary.txt"
+    if state_sum.exists():
+        parts.append("\n### Part E | Arc Institute STATE (`ST-SE-Replogle`, Cell 2026): pseudobulk and single-cell distributional metrics (Energy, RBF-MMD², 1-Wasserstein)\n")
+        parts.append("```text\n" + state_sum.read_text().strip() + "\n```")
 
     out = SUPP / "SuppTable_26.md"
     out.write_text("\n".join(parts) + "\n")

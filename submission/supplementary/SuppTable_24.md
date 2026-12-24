@@ -51,3 +51,20 @@ Gene-level tables are provided as **Supplementary Data 1** (`SuppData_01_crossex
 
 Synthetic sparse detection power (1% FPR, 200 replicates per setting; full grid in `results/ceiling/a1_power_sparse_ntc.json`): for s = 10 genes at δ = 0.2 log1p-CP10K, `ztop50` achieved power 0.79 (K562 GW), 0.91–0.93 (HCT116 GW*) and 0.95–0.96 (HEK293T GW*), versus 0.01–0.09 for full-gene `L2`. Across all three screens under paired NTC regression, 61–62% of all targets were effective knockdowns (KD ≥ 0.3) without a detectable response even under `ztop50`.
 
+
+### Part C | Genome-wide practical utility and targeted depth-allocation ROI
+
+| screen | n_targets | frac_ceil_gt_05 | frac_ceil_gt_02 | n_detectable | frac_detectable | n_undersampled_resp | frac_undersampled_resp | med_cells_mult | total_cells_M | extra_targeted_cells_M | extra_uniform_medmult_M | extra_pct_of_screen | savings_vs_uniform_pct | savings_vs_2x_pct |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| K562 GW | 7684 | 0.293 | 0.735 | 2631 | 0.342 | 388 | 0.050 | 1.243 | 1.471 | 0.032 | 0.357 | 2.181 | 91.006 | 97.819 |
+| HCT116 GW* | 10812 | 0.121 | 0.520 | 948 | 0.088 | 65 | 0.006 | 2.002 | 1.832 | 0.037 | 1.835 | 2.021 | 97.982 | 97.979 |
+| HEK293T GW* | 10835 | 0.085 | 0.714 | 306 | 0.028 | 116 | 0.011 | 2.579 | 2.446 | 0.083 | 3.863 | 3.374 | 97.863 | 96.626 |
+
+```text
+K562 GW locked test triage ROI (T=2,689, triaged rho_tilde>0.1: 1,407 = 52.3%):
+r_linear > 0.5  : total= 137 | in triaged (52.3%)= 137 (100.0% recall) | in sel_pool (36.0%)= 135 (98.5% recall)
+r_linear > 0.3  : total= 424 | in triaged (52.3%)= 409 (96.5% recall) | in sel_pool (36.0%)= 392 (92.5% recall)
+ceiling > 0.5   : total= 789 | in triaged (52.3%)= 730 (92.5% recall) | in sel_pool (36.0%)= 652 (82.6% recall)
+detectable_resp : total= 923 | in triaged (52.3%)= 828 (89.7% recall) | in sel_pool (36.0%)= 717 (77.7% recall)
+```
+

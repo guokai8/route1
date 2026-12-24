@@ -1,0 +1,11 @@
+=== Genome-wide practical utility & experimental budget ROI ===
+
+K562 GW: n=7,684 | ceil>0.5=29.3% | ceil>0.2=73.5% | det=2,631 (34.2%) | undersampled_resp=388 (5.0%) | med_mult=1.24x | total=1.47M cells | targeted_extra=0.032M (2.2% of screen) vs uniform_medmult_extra=0.357M -> SAVINGS=91.0% (vs uniform 2x: 97.8%)
+HCT116 GW*: n=10,812 | ceil>0.5=12.1% | ceil>0.2=52.0% | det=948 (8.8%) | undersampled_resp=65 (0.6%) | med_mult=2.00x | total=1.83M cells | targeted_extra=0.037M (2.0% of screen) vs uniform_medmult_extra=1.835M -> SAVINGS=98.0% (vs uniform 2x: 98.0%)
+HEK293T GW*: n=10,835 | ceil>0.5=8.5% | ceil>0.2=71.4% | det=306 (2.8%) | undersampled_resp=116 (1.1%) | med_mult=2.58x | total=2.45M cells | targeted_extra=0.083M (3.4% of screen) vs uniform_medmult_extra=3.863M -> SAVINGS=97.9% (vs uniform 2x: 96.6%)
+
+K562 GW locked test triage ROI (T=2,689, triaged rho_tilde>0.1: 1,407 = 52.3%):
+  r_linear > 0.5  : total= 137 | in triaged (52.3%)= 137 (100.0% recall) | in sel_pool (36.0%)= 135 (98.5% recall)
+  r_linear > 0.3  : total= 424 | in triaged (52.3%)= 409 (96.5% recall) | in sel_pool (36.0%)= 392 (92.5% recall)
+  ceiling > 0.5   : total= 789 | in triaged (52.3%)= 730 (92.5% recall) | in sel_pool (36.0%)= 652 (82.6% recall)
+  detectable_resp : total= 923 | in triaged (52.3%)= 828 (89.7% recall) | in sel_pool (36.0%)= 717 (77.7% recall)

@@ -100,6 +100,15 @@ def main() -> int:
         else:
             print(f"References contiguous: 1..{len(refs)}")
 
+    # 7. Check zero Chinese characters anywhere under submission/*.md
+    zh_total = 0
+    for md in sorted(SUB.rglob("*.md")):
+        n_zh = len(re.findall(r"[\u4e00-\u9fff]", md.read_text()))
+        if n_zh:
+            errors.append(f"{md.relative_to(ROOT)} contains {n_zh} Chinese character(s)")
+            zh_total += n_zh
+    print(f"Chinese characters in submission/*.md: {zh_total}")
+
     print(f"\nErrors: {len(errors)} | Warnings: {len(warnings)}")
     for e in errors:
         print(f"  [ERROR] {e}")

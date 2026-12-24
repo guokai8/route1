@@ -23,22 +23,16 @@
 Split: training pool 3,074, calibration 1,921, test 2,689 (triaged 1,407). Endpoints P1–P4 were fixed before the data were downloaded; stratification was chosen after unblinding. Complete priors: gene measured in all source screens of the cross-line priors.
 
 
-### Part B | K562 GW locked split secondary stratification and K562-essential prior removal
+### Part B | K562 GW locked split secondary stratification and K562-essential prior removal (`P = 3,074`, `B = 1,921`, `T = 2,689`)
 
-```text
-锁定检验的次要分析（冻结划分；P 3,074、B 1,921、T 2,689）。分层 = 测试扰动的基因是否在 K562 essential 筛选中测过。
-终点判定线与预注册相同；子集内的终点只作描述（样本量不同，未预设）。
-
-### A 冻结输出（全部先验来源；预先指定）
-全部 T（n = 2689，分诊 1407）：P1 达到 FDP 0.202 功效 0.585 对 0.131；P2a 达到 0.904 对 SCP 0.838；P2b 达到 0.218；P3 达到 0.902 / 0.880；P4 达到 0.697；全部靶点低档 NCP-nocell 0.958 对 SCP 0.882
-有 K562 essential 先验（n = 662，分诊 626）：P1 达到 FDP 0.118 功效 0.964 对 0.253；P2a 未达到 0.746 对 SCP 0.904；P2b 达到 0.470；P3 未达到 0.785 / 0.813；P4 达到 0.836；全部靶点低档 NCP-nocell 0.715 对 SCP 0.905
-无 K562 essential 先验（n = 2027，分诊 781）：P1 未达到 FDP 0.341 功效 0.315 对 0.044；P2a 达到 0.958 对 SCP 0.831；P2b 未达到 0.017；P3 达到 0.940 / 0.933；P4 未达到 0.496；全部靶点低档 NCP-nocell 0.981 对 SCP 0.888
-
-### B 去掉 K562 essential 先验来源（同一划分；揭盲后分析）
-全部 T（n = 2689，分诊 1416）：P1 达到 FDP 0.205 功效 0.591 对 0.131；P2a 达到 0.900 对 SCP 0.850；P2b 达到 0.195；P3 达到 0.899 / 0.895；P4 达到 0.687；全部靶点低档 NCP-nocell 0.960 对 SCP 0.882
-有 K562 essential 先验（但未使用）（n = 662，分诊 647）：P1 达到 FDP 0.144 功效 0.985 对 0.253；P2a 未达到 0.694 对 SCP 0.898；P2b 达到 0.394；P3 未达到 0.751 / 0.818；P4 达到 0.675；全部靶点低档 NCP-nocell 0.588 对 SCP 0.905
-无 K562 essential 先验（n = 2027，分诊 769）：P1 未达到 FDP 0.316 功效 0.309 对 0.044；P2a 达到 0.988 对 SCP 0.844；P2b 未达到 0.027；P3 达到 0.948 / 0.961；P4 未达到 0.499；全部靶点低档 NCP-nocell 0.987 对 SCP 0.888
-```
+| Prior regime | Subset | n (T) | n (triaged) | P1 FDP | P1 Power vs model | P2a Low1/3 vs SCP | P2b Info<0.8 | P3 Marg all/tri | P4 ρs | All-T low1/3 NCP vs SCP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All priors (frozen) | All T | 2689 | 1407 | 0.202 (pass) | 0.585 vs 0.131 | 0.904 vs 0.838 (pass) | 0.218 | 0.902 / 0.880 (pass) | 0.697 | 0.958 vs 0.882 |
+| All priors (frozen) | With K562-ess prior | 662 | 626 | 0.118 (pass) | 0.964 vs 0.253 | 0.746 vs 0.904 (fail) | 0.470 | 0.785 / 0.813 (fail) | 0.836 | 0.715 vs 0.905 |
+| All priors (frozen) | No K562-ess prior | 2027 | 781 | 0.341 (fail) | 0.315 vs 0.044 | 0.958 vs 0.831 (pass) | 0.017 | 0.940 / 0.933 (pass) | 0.496 | 0.981 vs 0.888 |
+| K562-ess prior removed | All T | 2689 | 1416 | 0.205 (pass) | 0.591 vs 0.131 | 0.900 vs 0.850 (pass) | 0.195 | 0.899 / 0.895 (pass) | 0.687 | 0.960 vs 0.882 |
+| K562-ess prior removed | In K562-ess (unused) | 662 | 647 | 0.144 (pass) | 0.985 vs 0.253 | 0.694 vs 0.898 (fail) | 0.394 | 0.751 / 0.818 (fail) | 0.675 | 0.588 vs 0.905 |
+| K562-ess prior removed | No K562-ess prior | 2027 | 769 | 0.316 (fail) | 0.309 vs 0.044 | 0.988 vs 0.844 (pass) | 0.027 | 0.948 / 0.961 (pass) | 0.499 | 0.987 vs 0.888 |
 
 
 ### Part C | Stratified conformal selection (`Mond-select`) vs pooled selection (target FDR 0.20)

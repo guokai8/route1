@@ -7,6 +7,10 @@ type,screen,model,rho_s,cov_std,cov_rel,pow_std,pow_rel,fdr_rel,guarantee
 "CRISPRi, single gene",HEK293T*,Linear,0.6600349873129276,0.834,0.885,0.087,0.731,0.208,finite-sample
 "CRISPRi, single gene",K562,GEARS,0.606,0.804,0.87,0.746,0.873,0.203,finite-sample
 "CRISPRi, single gene",RPE1,GEARS,0.639,0.792,0.820,1.000,0.979,0.119,finite-sample
+"CRISPRi, single gene",K562,STATE (ST-SE),0.822,0.741,0.951,0.022,0.866,0.207,finite-sample
+"CRISPRi, single gene",RPE1,STATE (ST-SE),0.778,0.794,0.889,0.032,0.877,0.202,finite-sample
+"CRISPRi, single gene",HepG2,STATE (ST-SE),0.828,0.778,0.936,0.050,0.838,0.189,finite-sample
+"CRISPRi, single gene",Jurkat,STATE (ST-SE),0.787,0.766,0.953,0.010,0.806,0.213,finite-sample
 "CRISPRi, single gene",K562,scGPT,0.551,0.86,0.902,0.155,0.642,0.203,finite-sample
 "CRISPRi, single gene",K562 GW,scGPT-emb MLP,0.581,0.866,0.906,0.018,0.528,0.164,finite-sample
 "CRISPRi, single gene",CD4+ T cells (Rest pre-reg.),Linear,0.144,0.901,0.907,0.024,0.0,0.0,finite-sample
