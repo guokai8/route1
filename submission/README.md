@@ -1,7 +1,7 @@
 # Route1 submission package
 
-Manuscript: "Predicting which perturbation-response model predictions are reliable using measurement-quality calibration"
-Target: Nature Methods (Article). Updated 2026-12-23.
+Manuscript: "Measurement-reliability ceilings govern and calibrate single-cell perturbation-response predictions"
+Target: Nature Methods (Article). Updated 2026-12-24.
 
 ## Layout
 
