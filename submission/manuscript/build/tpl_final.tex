@@ -1,5 +1,5 @@
-\documentclass[12pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.95in,bottom=0.9in,left=0.95in,right=0.9in,headheight=14pt]{geometry}
 \usepackage{fontspec}
 \setmainfont[Path=/System/Library/Fonts/Supplemental/]{Arial.ttf}[BoldFont=Arial Bold.ttf,ItalicFont=Arial Italic.ttf,BoldItalicFont=Arial Bold Italic.ttf]
 \newfontfamily\stix[Path=/System/Library/Fonts/Supplemental/]{STIXGeneral.otf}
@@ -22,33 +22,86 @@
 \newunicodechar{⁵}{{\stixtwo ⁵}}
 \newunicodechar{₁}{{\stixtwo ₁}}
 \newunicodechar{₂}{{\stixtwo ₂}}
+\newunicodechar{→}{{\stix →}}
+\newunicodechar{√}{{\stix √}}
+\newunicodechar{ρ}{{\stix ρ}}
+\newunicodechar{α}{{\stix α}}
+\newunicodechar{γ}{{\stix γ}}
+\newunicodechar{δ}{{\stix δ}}
+\newunicodechar{ε}{{\stix ε}}
+\newunicodechar{κ}{{\stix κ}}
+\newunicodechar{λ}{{\stix λ}}
+\newunicodechar{μ}{{\stix μ}}
+\newunicodechar{σ}{{\stix σ}}
+\newunicodechar{Γ}{{\stix Γ}}
+\newunicodechar{Δ}{{\stix Δ}}
+\newunicodechar{Σ}{{\stix Σ}}
+\newunicodechar{ᵀ}{\textsuperscript{T}}
+\newunicodechar{‖}{{\stix ‖}}
+\newunicodechar{²}{{\stixtwo ²}}
+\newunicodechar{̂}{{\stix ̂}}
+\newunicodechar{̃}{{\stix ̃}}
+\newunicodechar{̄}{{\stix ̄}}
+\usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage{setspace}
+\usepackage{lineno}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
-\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\tolerance=3000
-\emergencystretch=4em
-\hyphenpenalty=1000
-\providecommand{\authorname}{Kai Guo\textsuperscript{1,*}}
-\providecommand{\affiliation}{\textsuperscript{1}Department of Neurology, University of Michigan, 109 Zina Pitcher Place, Ann Arbor, MI 48109, USA.}
+
+\definecolor{nmnavy}{HTML}{1B365D}
+\definecolor{nmgrey}{HTML}{555555}
+\definecolor{nmlinenum}{HTML}{888888}
+
+\renewcommand\linenumberfont{\normalfont\fontsize{7.5}{9}\selectfont\color{nmlinenum}}
+\setlength\linenumbersep{10pt}
+
 \setcounter{secnumdepth}{0}
-\setlength{\parindent}{18pt}
-\setlength{\parskip}{0pt}
+\titleformat{\section}{\normalfont\fontsize{13}{16}\bfseries\color{nmnavy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titleformat{\subsection}{\normalfont\fontsize{11}{14}\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{nmgrey}Guo \textbar\ Measurement-reliability ceilings for perturbation-response predictions}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{nmgrey}\textsc{Nature Methods} (Article)}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\color{nmgrey}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[R]{\fontsize{8}{10}\selectfont\color{nmgrey}Page \thepage\ of \pageref{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{16pt}
+\setlength{\parskip}{2pt}
 \tolerance=3000
 \emergencystretch=4em
 \hyphenpenalty=1000
 \title{}
 \date{}
+
 \begin{document}
-\begin{center}
-{\fontsize{17}{20pt}\selectfont\bfseries Measurement-reliability ceilings govern and calibrate single-cell perturbation-response predictions\par}
-\vspace{18pt}
-{\large \authorname\par}
-\vspace{6pt}
-{\normalsize \affiliation\par}
-{\normalsize \textsuperscript{*}e-mail: \texttt{kaiguo@umich.edu}\par}
-\vspace{14pt}
-\rule{\textwidth}{0.4pt}
-\end{center}
+\thispagestyle{plain}
+
+\noindent{\fontsize{8.5}{10}\selectfont\bfseries\color{nmnavy}ARTICLE \textbar\ NATURE METHODS}\par
+\vspace{8pt}
+{\noindent\fontsize{16}{20}\selectfont\bfseries Measurement-reliability ceilings govern and calibrate single-cell perturbation-response predictions\par}
+\vspace{12pt}
+{\noindent\fontsize{11.5}{14}\selectfont Kai Guo\textsuperscript{1,*}\par}
+\vspace{4pt}
+{\noindent\fontsize{9.5}{12}\selectfont\color{nmgrey}\textsuperscript{1}Department of Neurology, University of Michigan, 109 Zina Pitcher Place, Ann Arbor, MI 48109, USA.\par}
+{\noindent\fontsize{9.5}{12}\selectfont\color{nmgrey}\textsuperscript{*}e-mail: \href{mailto:kaiguo@umich.edu}{kaiguo@umich.edu}\par}
 \vspace{10pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{6pt}
+
+\onehalfspacing
+\linenumbers
 $body$
 \end{document}

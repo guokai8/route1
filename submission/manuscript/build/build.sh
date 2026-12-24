@@ -1,7 +1,5 @@
 #!/bin/sh
-# Rebuild submission/manuscript/build/manuscript.pdf from ../manuscript.md
+# Rebuild Nature Methods review PDF (with embedded vector Figures 1-5 & ED Figs 1-5) and DOCX
 set -e
 cd "$(dirname "$0")"
-awk '/^## Abstract/{f=1} f' ../manuscript.md | pandoc -f markdown -t latex \
-  --template=tpl_final.tex --shift-heading-level-by=-1 -o manuscript.tex
-tectonic manuscript.tex
+../../../.venv/bin/python -I -B build_nm.py

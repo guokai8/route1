@@ -92,7 +92,7 @@ def main() -> int:
                 errors.append(f"Duplicate figure heading in legends.md: '{k}' appears {v} times")
 
     # 6. Check reference numbering 1..N contiguous
-    m_ref = re.search(r"## References\s+(.*?)\s+## Figure legends", ms_text, re.S)
+    m_ref = re.search(r"## References\s+(.*?)\s+## (?:Author contributions|Figure legends)", ms_text, re.S)
     if m_ref:
         refs = [int(x) for x in re.findall(r"^(\d+)\.\s", m_ref.group(1), re.M)]
         if refs != list(range(1, len(refs) + 1)):
@@ -156,6 +156,41 @@ def main() -> int:
             errors.append(f"Main figures not cited in sequential order: {first_seen} (expected {expected})")
         else:
             print(f"Main-figure first-citation order: {first_seen}")
+
+    # 10. Check strict sequential first-appearance reference ordering (Main text + Methods)
+    before_refs = ms_text.split("## Data availability")[0]
+    ref_order = []
+    for m in re.finditer(r"\^([0-9][0-9,–-]*)\^", before_refs):
+        for tok in m.group(1).split(","):
+            tok = tok.strip()
+            if "–" in tok or "-" in tok:
+                a, b = re.split(r"[–-]", tok)
+                nums = range(int(a), int(b) + 1)
+            elif tok.isdigit():
+                nums = [int(tok)]
+            else:
+                nums = []
+            for n in nums:
+                if n not in ref_order:
+                    ref_order.append(n)
+    expected_refs = list(range(1, len(ref_order) + 1))
+    if ref_order != expected_refs:
+        errors.append(f"Reference first-appearance order not sequential: {ref_order}")
+    else:
+        print(f"Reference first-appearance order: 1..{len(ref_order)} (strictly sequential)")
+
+    # 11. Check Results & Methods subheadings <= 60 characters (Nature Methods style)
+    long_heads = []
+    for i, ln in enumerate(ms_text.splitlines(), 1):
+        if ln.startswith("### "):
+            h = ln[4:].strip()
+            if len(h) > 60:
+                long_heads.append((i, len(h), h))
+    if long_heads:
+        for i, L, h in long_heads:
+            errors.append(f"manuscript.md:{i} subheading > 60 chars ({L}): {h}")
+    else:
+        print("Subheadings <= 60 chars: PASS")
 
     print(f"\nErrors: {len(errors)} | Warnings: {len(warnings)}")
     for e in errors:
