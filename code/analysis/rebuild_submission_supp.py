@@ -158,6 +158,22 @@ def upgrade_table23():
         parts.append("\n\n#### Secondary: 30 random re-splits of Zhu Donor 1 Rest (selection, q = 0.20)\n")
         parts.append(df_to_md(gs))
 
+    # Part E: Post-hoc positive-control companion (4-donor Stim48hr primary CD4+ T cells)
+    t4_path = RES / "prospective_tcell" / "tcell_4donor_conditions.csv"
+    if t4_path.exists():
+        parts.append("\n\n### Part E | Post-hoc positive-control companion: 4-donor donor-disjoint primary CD4+ T cells (`Rest`, `Stim8hr`, `Stim48hr`)\n")
+        parts.append("Note: Strictly post-hoc companion analysis using `GWCD4i.pseudobulk_merged.h5ad` (2-vs-2 donor-disjoint split, zero T-cell priors, 6 cancer-atlas priors only). Pre-registered Donor 1 resting endpoints (Part D, commit `50ca2f6`) are unchanged.\n")
+        parts.append(df_to_md(pd.read_csv(t4_path)))
+    t4_sum = RES / "prospective_tcell" / "tcell_stim48hr_summary.txt"
+    if t4_sum.exists():
+        parts.append("\n```text\n" + t4_sum.read_text().strip() + "\n```")
+
+    # Part F: 3-gene held-out K562 GW decision vignette
+    vg_path = RES / "prospective" / "k562_vignette_3genes.csv"
+    if vg_path.exists():
+        parts.append("\n\n### Part F | Three-gene decision vignette on the held-out K562 genome-wide locked test set (`P = 3,074`, `B = 1,921`, `T = 2,689`)\n")
+        parts.append(df_to_md(pd.read_csv(vg_path)))
+
     t23_path.write_text("\n".join(parts) + "\n")
     print(f"Upgraded SuppTable_23.md ({t23_path.stat().st_size / 1e3:.1f} KB)")
 

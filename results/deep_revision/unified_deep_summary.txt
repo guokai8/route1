@@ -2,7 +2,7 @@
        model screen    n  n_lin_overlap  rho_med    r_med  r_med_lin_overlap  spearman_r_rho  spearman_r_rho_lin_overlap  spearman_unc_r  spearman_nn_r  augrc_unc  augrc_rho  augrc_rand
 GEARS (K562)   k562 1087            412 0.678065 0.339768           0.360701        0.606498                    0.622177       -0.435953       0.703493   0.342304   0.275608    0.314465
 scGPT (K562)   k562 1092            412 0.680880 0.291676           0.332785        0.551170                    0.578093       -0.164074       0.387450   0.356370   0.314222    0.345075
-GEARS (RPE1)   rpe1    0              0      NaN      NaN                NaN             NaN                         NaN             NaN            NaN        NaN        NaN         NaN
+GEARS (RPE1)   rpe1 1534            650 0.819119 0.659886           0.669683        0.638668                    0.623660       -0.042834       0.462178   0.211588   0.162426    0.205919
 
 === Conformal Bounds ===
        model      method     marg      low    med_u     info    augrc
@@ -18,6 +18,12 @@ scGPT (K562)   NCP-xline 0.901837 0.899309 0.903620 0.300902 0.308002
 scGPT (K562)  Mond-prior 0.904302 0.901973 0.905785 0.298802 0.308000
 scGPT (K562)  Rob2-xline 0.953850 0.958489 0.985773 0.219510 0.308002
 scGPT (K562) Oracle-Mond 0.913150 0.911415 1.015967 0.177354 0.319221
+GEARS (RPE1)         SCP 0.903196 0.792340 0.831898 0.440000 0.206489
+GEARS (RPE1)   NCP-model 0.903443 0.800859 0.803568 0.539601 0.171494
+GEARS (RPE1)   NCP-xline 0.902139 0.813712 0.543739 0.768018 0.148855
+GEARS (RPE1)  Mond-prior 0.903379 0.820027 0.547355 0.755068 0.148952
+GEARS (RPE1)  Rob2-xline 0.950012 0.904264 0.627081 0.667809 0.148855
+GEARS (RPE1) Oracle-Mond 0.908521 0.902574 0.716337 0.610388 0.160444
 
 === Conformal Selection (r > 0.3, q = 0.2) ===
        model     method      fdp    power  n_sel
@@ -27,3 +33,6 @@ GEARS (K562) xline-mond 0.203210 0.872595  68.14
 scGPT (K562) model-pool 0.144632 0.154836  10.91
 scGPT (K562) xline-pool 0.196142 0.626612  42.76
 scGPT (K562) xline-mond 0.203430 0.641883  44.10
+GEARS (RPE1) model-pool 0.140240 1.000000 153.80
+GEARS (RPE1) xline-pool 0.140131 0.999927 153.77
+GEARS (RPE1) xline-mond 0.118633 0.979277 147.02

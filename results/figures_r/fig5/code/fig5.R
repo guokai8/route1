@@ -44,20 +44,27 @@ dumbbell <- function(lo, hi, xlab, xlim, ref = NULL) {
   if (!is.null(ref)) g <- g + geom_vline(xintercept = ref, linetype = "dashed", linewidth = 0.3)
   g
 }
-pb <- dumbbell("cov_std", "cov_rel", "Coverage, lowest-reliability third", c(0.7, 1), 0.9)
-pc <- dumbbell("pow_std", "pow_rel", "Power of conformal selection (FDR ≤ 0.2)", c(0, 1)) +
-  geom_text(aes(x = 1.0, label = sprintf("%.2f", fdr_rel)), hjust = 1, size = 1.9, colour = COL_REL) +
-  geom_text(data = data.frame(type = factor(levels(d$type)[1], levels(d$type))), aes(x = 1.0, y = Inf, label = "FDR"),
-            inherit.aes = FALSE, hjust = 1, vjust = -0.4, size = 1.9, colour = COL_REL) +
-  coord_cartesian(xlim = c(0, 1), clip = "off")
+pb <- dumbbell("cov_std", "cov_rel", "Coverage, lowest-reliability third", c(0.66, 1.01), 0.9)
+pc <- dumbbell("pow_std", "pow_rel", "Power of conformal selection (FDR ≤ 0.2)", c(0, 1.03)) +
+  geom_text(aes(x = 1.09, label = sprintf("%.2f", fdr_rel)), hjust = 0, size = 1.9, colour = COL_REL) +
+  geom_text(data = data.frame(type = factor(levels(d$type)[1], levels(d$type))), aes(x = 1.09, y = Inf, label = "FDR"),
+            inherit.aes = FALSE, hjust = 0, vjust = -0.35, size = 1.9, colour = COL_REL) +
+  coord_cartesian(xlim = c(0, 1.03), clip = "off") +
+  theme(plot.margin = margin(4, 11, 2, 2, "mm"))
 
-fig <- (pa | pb | pc) + plot_layout(widths = c(1, 1, 1.1), guides = "collect") +
+fig <- (pa | pb | pc) + plot_layout(widths = c(1, 1, 1.05), guides = "collect") +
   plot_annotation(tag_levels = "a") &
-  theme(plot.tag = element_text(size = 8, face = "bold"), legend.position = "top")
+  theme(
+    plot.tag = element_text(size = 8, face = "bold"),
+    legend.position = "top",
+    legend.box = "vertical",
+    legend.spacing.y = unit(1, "pt"),
+    legend.margin = margin(0, 0, 3, 0, "mm")
+  )
 
-cairo_pdf("results/figures_r/fig5/output/fig5.pdf", width = 183 / 25.4, height = 118 / 25.4)
+cairo_pdf("results/figures_r/fig5/output/fig5.pdf", width = 183 / 25.4, height = 132 / 25.4)
 print(fig); dev.off()
-svglite::svglite("results/figures_r/fig5/output/fig5.svg", width = 183 / 25.4, height = 118 / 25.4)
+svglite::svglite("results/figures_r/fig5/output/fig5.svg", width = 183 / 25.4, height = 132 / 25.4)
 print(fig); dev.off()
-ggsave("results/figures_r/fig5/output/fig5.png", fig, width = 183, height = 118, units = "mm", dpi = 600)
+ggsave("results/figures_r/fig5/output/fig5.png", fig, width = 183, height = 132, units = "mm", dpi = 600)
 message("fig5 saved")

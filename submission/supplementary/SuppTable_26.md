@@ -9,7 +9,7 @@ All panels report exact 5-fold cross-fitting metrics. For GEARS (K562, RPE1) and
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | GEARS (K562) | k562 | 1087 | 412 | 0.678 | 0.340 | 0.361 | 0.606 | 0.622 | -0.436 | 0.703 | 0.342 | 0.276 | 0.314 |
 | scGPT (K562) | k562 | 1092 | 412 | 0.681 | 0.292 | 0.333 | 0.551 | 0.578 | -0.164 | 0.387 | 0.356 | 0.314 | 0.345 |
-| GEARS (RPE1) | rpe1 | 0 | 0 | — | — | — | — | — | — | — | — | — | — |
+| GEARS (RPE1) | rpe1 | 1534 | 650 | 0.819 | 0.660 | 0.670 | 0.639 | 0.624 | -0.043 | 0.462 | 0.212 | 0.162 | 0.206 |
 
 ### Part B | Exchangeable within-fold conformal bounds (target coverage 0.90)
 
@@ -27,6 +27,12 @@ All panels report exact 5-fold cross-fitting metrics. For GEARS (K562, RPE1) and
 | scGPT (K562) | Mond-prior | 0.904 | 0.902 | 0.906 | 0.299 | 0.308 |
 | scGPT (K562) | Rob2-xline | 0.954 | 0.958 | 0.986 | 0.220 | 0.308 |
 | scGPT (K562) | Oracle-Mond | 0.913 | 0.911 | 1.016 | 0.177 | 0.319 |
+| GEARS (RPE1) | SCP | 0.903 | 0.792 | 0.832 | 0.440 | 0.206 |
+| GEARS (RPE1) | NCP-model | 0.903 | 0.801 | 0.804 | 0.540 | 0.171 |
+| GEARS (RPE1) | NCP-xline | 0.902 | 0.814 | 0.544 | 0.768 | 0.149 |
+| GEARS (RPE1) | Mond-prior | 0.903 | 0.820 | 0.547 | 0.755 | 0.149 |
+| GEARS (RPE1) | Rob2-xline | 0.950 | 0.904 | 0.627 | 0.668 | 0.149 |
+| GEARS (RPE1) | Oracle-Mond | 0.909 | 0.903 | 0.716 | 0.610 | 0.160 |
 
 ### Part C | Exchangeable within-fold conformal selection (`r > 0.3`, FDR `q = 0.20`)
 
@@ -38,6 +44,9 @@ All panels report exact 5-fold cross-fitting metrics. For GEARS (K562, RPE1) and
 | scGPT (K562) | model-pool | 0.145 | 0.155 | 10.910 |
 | scGPT (K562) | xline-pool | 0.196 | 0.627 | 42.760 |
 | scGPT (K562) | xline-mond | 0.203 | 0.642 | 44.100 |
+| GEARS (RPE1) | model-pool | 0.140 | 1.000 | 153.800 |
+| GEARS (RPE1) | xline-pool | 0.140 | 1.000 | 153.770 |
+| GEARS (RPE1) | xline-mond | 0.119 | 0.979 | 147.020 |
 
 ### Part D | Full K562 genome-wide scGPT-embedding Residual MLP & Ridge (7,684 targets, exact locked split)
 

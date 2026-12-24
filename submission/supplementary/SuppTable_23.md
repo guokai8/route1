@@ -41,6 +41,24 @@ Split: training pool 3,074, calibration 1,921, test 2,689 (triaged 1,407). Endpo
 ```
 
 
+### Part C | Stratified conformal selection (`Mond-select`) vs pooled selection (target FDR 0.20)
+
+| Setting | Stratum rule | Method | FDP (all) | Power (all) | FDP (complete) | Power (complete) | FDP (incomplete) | Power (incomplete) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| k562_gwps_locked_all | has_k562ess | pooled | 0.202 | 0.585 | 0.118 | 0.964 | 0.341 | 0.315 |
+| k562_gwps_locked_all | has_k562ess | mond_select | 0.177 | 0.545 | 0.169 | 1.000 | 0.203 | 0.220 |
+| k562_gwps_locked_all | all_priors | pooled | 0.202 | 0.585 | 0.110 | 0.962 | 0.333 | 0.337 |
+| k562_gwps_locked_all | all_priors | mond_select | 0.172 | 0.548 | 0.160 | 1.000 | 0.201 | 0.250 |
+| k562_gwps_locked_no_k562ess | all_priors | pooled | 0.205 | 0.591 | 0.138 | 0.985 | 0.367 | 0.255 |
+| k562_gwps_locked_no_k562ess | all_priors | mond_select | 0.179 | 0.540 | 0.160 | 1.000 | 0.273 | 0.146 |
+| k562_gwps_30splits | all_priors | pooled | 0.203 | 0.566 | 0.116 | 0.954 | 0.319 | 0.329 |
+| k562_gwps_30splits | all_priors | mond_select | 0.174 | 0.518 | 0.162 | 1.000 | 0.200 | 0.225 |
+| hct116_gw_30splits | all_priors | pooled | 0.202 | 0.229 | 0.182 | 0.804 | 0.325 | 0.036 |
+| hct116_gw_30splits | all_priors | mond_select | 0.200 | 0.222 | 0.199 | 0.843 | 0.186 | 0.014 |
+| hek293t_gw_30splits | all_priors | pooled | 0.197 | 0.262 | 0.156 | 0.866 | 0.358 | 0.055 |
+| hek293t_gw_30splits | all_priors | mond_select | 0.207 | 0.258 | 0.201 | 0.944 | 0.251 | 0.023 |
+
+
 ### Part D | Second pre-registered validation: Zhu et al. primary human CD4+ T cells (Donor 1 Rest, GitHub commit `50ca2f6`)
 
 ```text
@@ -102,3 +120,104 @@ Mond-scale-prior       0.892     0.953     0.920     0.875     0.000   1.152   0
 | --- | --- | --- | --- | --- |
 | pooled | 0.059 | 0.002 | 0.400 | 0.557 |
 | mond_select | 0.099 | 0.005 | 0.303 | 0.411 |
+
+
+### Part E | Post-hoc positive-control companion: 4-donor donor-disjoint primary CD4+ T cells (`Rest`, `Stim8hr`, `Stim48hr`)
+
+Note: Strictly post-hoc companion analysis using `GWCD4i.pseudobulk_merged.h5ad` (2-vs-2 donor-disjoint split, zero T-cell priors, 6 cancer-atlas priors only). Pre-registered Donor 1 resting endpoints (Part D, commit `50ca2f6`) are unchanged.
+
+| condition | n_reps | n_targets | n_complete | ntc_rho_med | ntc_rho_ge05 | tgt_rho_med | tgt_rho_ge05 | rho_s_pred | rho_s_pred_comp | rho_s_r_rho | r_med | scp_low | mond_marg | mond_low | mond_comp | mond_incomp | mond_info | ncp_comp | ncp_incomp | sel_mod_pow | sel_mond_pow | sel_mond_fdp | sel_pool_incomp_fdp | sel_mond_incomp_fdp | sel03_mod_pow | sel03_mond_pow | sel03_mond_fdp |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rest | 10 | 3241 | 397 | 0.055 | 0.038 | 0.168 | 0.131 | 0.131 | 0.155 | 0.229 | 0.195 | 0.906 | 0.900 | 0.905 | 0.904 | 0.899 | 0.001 | 0.884 | 0.903 | 0.003 | 0.021 | 0.205 | 0.037 | 0.000 | 0.000 | 0.013 | 0.177 |
+| Stim8hr | 10 | 3210 | 479 | 0.036 | 0.016 | 0.154 | 0.117 | 0.182 | 0.185 | 0.232 | 0.206 | 0.900 | 0.903 | 0.902 | 0.918 | 0.901 | 0.001 | 0.922 | 0.897 | 0.001 | 0.009 | 0.142 | 0.160 | 0.069 | 0.001 | 0.002 | 0.069 |
+| Stim48hr | 30 | 3193 | 401 | 0.039 | 0.008 | 0.145 | 0.104 | 0.143 | 0.130 | 0.297 | 0.195 | 0.910 | 0.899 | 0.908 | 0.910 | 0.898 | 0.000 | 0.868 | 0.902 | 0.002 | 0.006 | 0.099 | 0.098 | 0.087 | 0.002 | 0.002 | 0.059 |
+
+```text
+=== Post-hoc positive-control companion: Zhu et al. (2026) 4-donor donor-disjoint primary CD4+ T cells ===
+Half0 donors: ['CE0008162', 'CE0006864'] | Half1 donors: ['CE0010866', 'CE0008678']
+Note: Strictly post-hoc companion (NOT pre-registered; resting D1 commit 50ca2f6 remains unchanged).
+
+--- Rest (10 splits; n=3241, complete=397) ---
+NTC null median=0.055 (>=0.5: 0.038) | Target median=0.168 (>=0.5: 0.131)
+rho_s(rho_t, rho_hat)=0.131 (comp=0.155) | rho_s(r, rho_hat)=0.229 | r_med=0.195
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.902  0.906  0.927   0.898  0.000  0.415
+NCP-model    0.903  0.906  0.917   0.901  0.000  0.410
+NCP-nocell   0.900  0.907  0.884   0.903  0.001  0.408
+Mond-prior   0.900  0.905  0.904   0.899  0.001  0.409
+Rob2-prior   0.948  0.956  0.949   0.948  0.000  0.410
+Oracle-Mond  0.901  0.907  0.910   0.900  0.000  0.413
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.193  0.113  0.003     0.029       0.117    3.6
+nocell-pool    0.193  0.152  0.014     0.166       0.037   12.3
+Mond-select    0.193  0.205  0.021     0.205       0.000   19.5
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.000  0.000     0.000         0.0    0.0
+nocell-pool      0.3  0.054  0.006     0.055         0.0    3.1
+Mond-select      0.3  0.177  0.013     0.177         0.0   10.4
+
+--- Stim8hr (10 splits; n=3210, complete=479) ---
+NTC null median=0.036 (>=0.5: 0.016) | Target median=0.154 (>=0.5: 0.117)
+rho_s(rho_t, rho_hat)=0.182 (comp=0.185) | rho_s(r, rho_hat)=0.232 | r_med=0.206
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.902  0.900  0.953   0.892  0.000  0.408
+NCP-model    0.900  0.899  0.945   0.892  0.000  0.406
+NCP-nocell   0.901  0.900  0.922   0.897  0.000  0.405
+Mond-prior   0.903  0.902  0.918   0.901  0.001  0.405
+Rob2-prior   0.950  0.957  0.956   0.949  0.000  0.405
+Oracle-Mond  0.901  0.897  0.947   0.893  0.000  0.408
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.211  0.050  0.001     0.000       0.050    1.0
+nocell-pool    0.211  0.149  0.007     0.146       0.160    7.0
+Mond-select    0.211  0.142  0.009     0.107       0.069    8.5
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.060  0.001     0.000       0.060    1.0
+nocell-pool      0.3  0.088  0.000     0.083       0.100    0.8
+Mond-select      0.3  0.069  0.002     0.000       0.069    2.6
+
+--- Stim48hr (30 splits; n=3193, complete=401) ---
+NTC null median=0.039 (>=0.5: 0.008) | Target median=0.145 (>=0.5: 0.104)
+rho_s(rho_t, rho_hat)=0.143 (comp=0.130) | rho_s(r, rho_hat)=0.297 | r_med=0.195
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.898  0.910  0.916   0.895  0.000  0.416
+NCP-model    0.898  0.909  0.916   0.896  0.000  0.414
+NCP-nocell   0.897  0.907  0.868   0.902  0.001  0.412
+Mond-prior   0.899  0.908  0.910   0.898  0.000  0.413
+Rob2-prior   0.948  0.960  0.955   0.947  0.000  0.414
+Oracle-Mond  0.898  0.899  0.922   0.895  0.000  0.414
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.199  0.051  0.002     0.031       0.053  2.067
+nocell-pool    0.199  0.072  0.005     0.047       0.098  4.800
+Mond-select    0.199  0.099  0.006     0.024       0.087  5.367
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.041  0.002      0.02       0.043  1.500
+nocell-pool      0.3  0.014  0.000      0.00       0.025  0.233
+Mond-select      0.3  0.059  0.002      0.00       0.059  1.833
+```
+
+
+### Part F | Three-gene decision vignette on the held-out K562 genome-wide locked test set (`P = 3,074`, `B = 1,921`, `T = 2,689`)
+
+| gene | decision_role | essential_lib | complete_priors | n_cells | knockdown | detectable_resp | rho_hat | ceiling | rho_tilde | r_mean | r_linear | r_c_linear | up_scp | up_ncp_pool | up_mond_prior | sel_model | sel_pool | sel_mond | cells_mult_to_05 | cells_needed_05 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RPS19 | Actionable reliable hit (follow up / trust prediction) | True | True | 160 | 0.908 | True | 0.821 | 0.906 | 0.756 | 0.416 | 0.821 | 0.815 | 1.079 | 0.265 | 0.291 | True | True | True | — | — |
+| DSG2 | Effective KD, silent target (do not blame model) | False | False | 263 | 0.981 | False | 0.026 | 0.161 | 0.040 | 0.007 | -0.007 | -0.175 | 1.079 | 1.149 | 1.123 | False | False | False | — | — |
+| CENPH | Undersampled responder (increase cell depth) | True | True | 172 | 0.930 | True | 0.180 | 0.424 | 0.160 | 0.217 | 0.239 | 0.104 | 1.079 | 0.930 | 1.022 | False | True | True | 1.521 | 262.000 |

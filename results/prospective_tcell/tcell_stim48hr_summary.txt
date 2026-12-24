@@ -1,0 +1,79 @@
+=== Post-hoc positive-control companion: Zhu et al. (2026) 4-donor donor-disjoint primary CD4+ T cells ===
+Half0 donors: ['CE0008162', 'CE0006864'] | Half1 donors: ['CE0010866', 'CE0008678']
+Note: Strictly post-hoc companion (NOT pre-registered; resting D1 commit 50ca2f6 remains unchanged).
+
+--- Rest (10 splits; n=3241, complete=397) ---
+NTC null median=0.055 (>=0.5: 0.038) | Target median=0.168 (>=0.5: 0.131)
+rho_s(rho_t, rho_hat)=0.131 (comp=0.155) | rho_s(r, rho_hat)=0.229 | r_med=0.195
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.902  0.906  0.927   0.898  0.000  0.415
+NCP-model    0.903  0.906  0.917   0.901  0.000  0.410
+NCP-nocell   0.900  0.907  0.884   0.903  0.001  0.408
+Mond-prior   0.900  0.905  0.904   0.899  0.001  0.409
+Rob2-prior   0.948  0.956  0.949   0.948  0.000  0.410
+Oracle-Mond  0.901  0.907  0.910   0.900  0.000  0.413
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.193  0.113  0.003     0.029       0.117    3.6
+nocell-pool    0.193  0.152  0.014     0.166       0.037   12.3
+Mond-select    0.193  0.205  0.021     0.205       0.000   19.5
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.000  0.000     0.000         0.0    0.0
+nocell-pool      0.3  0.054  0.006     0.055         0.0    3.1
+Mond-select      0.3  0.177  0.013     0.177         0.0   10.4
+
+--- Stim8hr (10 splits; n=3210, complete=479) ---
+NTC null median=0.036 (>=0.5: 0.016) | Target median=0.154 (>=0.5: 0.117)
+rho_s(rho_t, rho_hat)=0.182 (comp=0.185) | rho_s(r, rho_hat)=0.232 | r_med=0.206
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.902  0.900  0.953   0.892  0.000  0.408
+NCP-model    0.900  0.899  0.945   0.892  0.000  0.406
+NCP-nocell   0.901  0.900  0.922   0.897  0.000  0.405
+Mond-prior   0.903  0.902  0.918   0.901  0.001  0.405
+Rob2-prior   0.950  0.957  0.956   0.949  0.000  0.405
+Oracle-Mond  0.901  0.897  0.947   0.893  0.000  0.408
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.211  0.050  0.001     0.000       0.050    1.0
+nocell-pool    0.211  0.149  0.007     0.146       0.160    7.0
+Mond-select    0.211  0.142  0.009     0.107       0.069    8.5
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.060  0.001     0.000       0.060    1.0
+nocell-pool      0.3  0.088  0.000     0.083       0.100    0.8
+Mond-select      0.3  0.069  0.002     0.000       0.069    2.6
+
+--- Stim48hr (30 splits; n=3193, complete=401) ---
+NTC null median=0.039 (>=0.5: 0.008) | Target median=0.145 (>=0.5: 0.104)
+rho_s(rho_t, rho_hat)=0.143 (comp=0.130) | rho_s(r, rho_hat)=0.297 | r_med=0.195
+Bounds:
+              marg    low   comp  incomp   info  augrc
+method                                                
+SCP          0.898  0.910  0.916   0.895  0.000  0.416
+NCP-model    0.898  0.909  0.916   0.896  0.000  0.414
+NCP-nocell   0.897  0.907  0.868   0.902  0.001  0.412
+Mond-prior   0.899  0.908  0.910   0.898  0.000  0.413
+Rob2-prior   0.948  0.960  0.955   0.947  0.000  0.414
+Oracle-Mond  0.898  0.899  0.922   0.895  0.000  0.414
+Selection (thr=med_P, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool     0.199  0.051  0.002     0.031       0.053  2.067
+nocell-pool    0.199  0.072  0.005     0.047       0.098  4.800
+Mond-select    0.199  0.099  0.006     0.024       0.087  5.367
+Selection (thr=0.30, q=0.20):
+             thr_val    fdp  power  fdp_comp  fdp_incomp  n_sel
+method                                                         
+model-pool       0.3  0.041  0.002      0.02       0.043  1.500
+nocell-pool      0.3  0.014  0.000      0.00       0.025  0.233
+Mond-select      0.3  0.059  0.002      0.00       0.059  1.833
+

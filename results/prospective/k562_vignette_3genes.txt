@@ -1,0 +1,6 @@
+K562 GW locked split (P=3074, B=1921, T=2689, thr_r=0.0682) — 3-gene decision vignette
+
+ gene                                          decision_role  essential_lib  complete_priors  n_cells  knockdown  detectable_resp  rho_hat  ceiling  rho_tilde   r_mean  r_linear  r_c_linear  up_scp  up_ncp_pool  up_mond_prior  sel_model  sel_pool  sel_mond  cells_mult_to_05  cells_needed_05
+RPS19 Actionable reliable hit (follow up / trust prediction)           True             True      160   0.907762             True 0.821021 0.906102   0.755956 0.416082  0.820909    0.814554 1.07903     0.264569       0.290897       True      True      True               NaN              NaN
+ DSG2       Effective KD, silent target (do not blame model)          False            False      263   0.980939            False 0.025938 0.161051   0.040027 0.007175 -0.006846   -0.174555 1.07903     1.148920       1.123282      False     False     False               NaN              NaN
+CENPH           Undersampled responder (increase cell depth)           True             True      172   0.930269             True 0.179741 0.423959   0.159735 0.217281  0.239424    0.103795 1.07903     0.929757       1.022280      False      True      True          1.521184            262.0
