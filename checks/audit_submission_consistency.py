@@ -109,6 +109,41 @@ def main() -> int:
             zh_total += n_zh
     print(f"Chinese characters in submission/*.md: {zh_total}")
 
+    # 8. Check submission prose hygiene (no raw hashes, ellipses, backticks, ISO timestamps, or filenames)
+    prose_targets = [MS, CL, SUPP / "legends.md"]
+    hygiene_rules = [
+        (r"\.\.\.|…", "ellipsis"),
+        (r"`", "backtick"),
+        (r"\b202[0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", "ISO timestamp"),
+        (r"\b[a-zA-Z0-9_-]+\.(?:py|h5ad|npz|csv|sha256|ckpt)\b", "raw filename"),
+    ]
+    hygiene_hits = 0
+    for tp in prose_targets:
+        if not tp.exists():
+            continue
+        lines = tp.read_text().splitlines()
+        in_refs = False
+        for i, ln in enumerate(lines, 1):
+            if ln.startswith("## References"):
+                in_refs = True
+                continue
+            if in_refs and ln.startswith("## "):
+                in_refs = False
+            if in_refs:
+                continue
+            # Strip URLs/DOIs before checking raw hex hashes
+            cleaned = re.sub(r"https?://\S+", "", ln)
+            for pat, desc in hygiene_rules:
+                found = re.findall(pat, cleaned)
+                if found:
+                    errors.append(f"{tp.name}:{i} contains {desc}: {found}")
+                    hygiene_hits += len(found)
+            hex_hits = re.findall(r"\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b", cleaned)
+            if hex_hits:
+                errors.append(f"{tp.name}:{i} contains raw hex hash: {hex_hits}")
+                hygiene_hits += len(hex_hits)
+    print(f"Prose hygiene issues (hashes/ellipses/backticks/timestamps/filenames): {hygiene_hits}")
+
     print(f"\nErrors: {len(errors)} | Warnings: {len(warnings)}")
     for e in errors:
         print(f"  [ERROR] {e}")
