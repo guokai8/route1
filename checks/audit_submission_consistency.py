@@ -144,6 +144,19 @@ def main() -> int:
                 hygiene_hits += len(hex_hits)
     print(f"Prose hygiene issues (hashes/ellipses/backticks/timestamps/filenames): {hygiene_hits}")
 
+    # 9. Check sequential main-figure first-citation order in Intro-Discussion
+    if m_body:
+        first_seen = []
+        for m in re.finditer(r"(?<!Extended Data )\bFig\.\s*(\d+)", m_body.group(1)):
+            n = int(m.group(1))
+            if n not in first_seen:
+                first_seen.append(n)
+        expected = sorted(first_seen)
+        if first_seen != expected:
+            errors.append(f"Main figures not cited in sequential order: {first_seen} (expected {expected})")
+        else:
+            print(f"Main-figure first-citation order: {first_seen}")
+
     print(f"\nErrors: {len(errors)} | Warnings: {len(warnings)}")
     for e in errors:
         print(f"  [ERROR] {e}")
