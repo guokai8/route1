@@ -264,8 +264,13 @@ def build_table26():
 
     state_sum = RES / "state_eval" / "state_summary.txt"
     if state_sum.exists():
-        parts.append("\n### Part E | Arc Institute STATE (`ST-SE-Replogle`, Cell 2026): pseudobulk and single-cell distributional metrics (Energy, RBF-MMD², 1-Wasserstein)\n")
+        parts.append("\n### Part E | Arc Institute STATE (`ST-SE-Replogle`, Cell 2026): four-line official Cell-Eval evaluation (K562, RPE1, HepG2, Jurkat; n = 4,056)\n")
         parts.append("```text\n" + state_sum.read_text().strip() + "\n```")
+
+    state_sc_sum = RES / "state_eval" / "state_sc_summary.txt"
+    if state_sc_sum.exists():
+        parts.append("\n### Part F | Arc Institute STATE (`ST-SE-Replogle`, Cell 2026): direct single-cell `.h5ad` distributional metrics and native predicted cell-dispersion uncertainty (K562, RPE1)\n")
+        parts.append("```text\n" + state_sc_sum.read_text().strip() + "\n```")
 
     out = SUPP / "SuppTable_26.md"
     out.write_text("\n".join(parts) + "\n")

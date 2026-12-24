@@ -1,0 +1,87 @@
+=== Arc Institute STATE (ST-SE-Replogle, Cell 2026) Single-Cell .h5ad Evaluation ===
+
+--- Diagnostics ---
+screen    n  n_vars  n_complete  rho_med  r_med  med_official  sp_official  frac_gt_ceil_005  sp_r_rho  sp_var_r  sp_nn_r  sp_norm_r  sp_rawE_rho  sp_rawE_rhoE  sp_nE_rho  sp_nE_rhoE  sp_nM_rho  sp_nW1_rho  sp_rhoE_rho  sp_var_neg_nE  sp_nn_neg_nE  elapsed_s
+  k562  968    2000         967    0.524  0.257         0.257          1.0             0.008     0.822    -0.633    0.871      0.751        0.543         0.315     -0.876      -0.536     -0.893      -0.843        0.557         -0.551         0.729       90.6
+  rpe1 1061    2000         909    0.820  0.519         0.519          1.0             0.009     0.798    -0.024    0.805      0.822        0.461         0.269     -0.793      -0.480     -0.821      -0.837        0.555          0.050         0.629       92.5
+
+--- Pseudobulk Bounds (1 - r, 30 splits) ---
+screen metric      method  marg   low  high  info  augrc
+  k562    1-r         SCP 0.893 0.738 0.983 0.000  0.347
+  k562    1-r   NCP-model 0.900 0.924 0.890 0.378  0.267
+  k562    1-r   NCP-xline 0.900 0.927 0.872 0.398  0.266
+  k562    1-r  Mond-prior 0.900 0.927 0.872 0.398  0.266
+  k562    1-r  Rob2-prior 0.952 0.962 0.936 0.340  0.266
+  k562    1-r Oracle-Mond 0.905 0.910 0.896 0.364  0.269
+  rpe1    1-r         SCP 0.908 0.803 0.985 0.000  0.273
+  rpe1    1-r   NCP-model 0.903 0.852 0.959 0.502  0.188
+  rpe1    1-r   NCP-xline 0.902 0.875 0.931 0.523  0.184
+  rpe1    1-r  Mond-prior 0.903 0.878 0.934 0.523  0.184
+  rpe1    1-r  Rob2-prior 0.951 0.934 0.967 0.453  0.184
+  rpe1    1-r Oracle-Mond 0.904 0.904 0.902 0.491  0.186
+
+--- Pseudobulk Selection (q = 0.20, 30 splits) ---
+screen      thr      method   fdp  comp_fdp  incomp_fdp  power
+  k562 r_gt_0.3  model-pool 0.213     0.213       0.000  0.935
+  k562 r_gt_0.3  xline-pool 0.213     0.213       0.000  0.958
+  k562 r_gt_0.3 Mond-select 0.213     0.213       0.067  0.958
+  k562    med_P  model-pool 0.210     0.210       0.000  0.941
+  k562    med_P  xline-pool 0.204     0.204       0.000  0.956
+  k562    med_P Mond-select 0.203     0.203       0.067  0.955
+  rpe1 r_gt_0.3  model-pool 0.202     0.183       0.342  0.930
+  rpe1 r_gt_0.3  xline-pool 0.201     0.178       0.352  0.964
+  rpe1 r_gt_0.3 Mond-select 0.202     0.202       0.160  0.943
+  rpe1    med_P  model-pool 0.196     0.170       0.436  0.906
+  rpe1    med_P  xline-pool 0.203     0.176       0.448  0.942
+  rpe1    med_P Mond-select 0.203     0.200       0.128  0.918
+
+--- Single-Cell Distributional Bounds (raw_Energy, nEnergy, nMMD, nW1; 30 splits) ---
+screen     metric      method  marg   low  high  info  augrc
+  k562 raw_Energy         SCP 0.909 0.964 0.850 0.000  0.203
+  k562 raw_Energy   NCP-model 0.901 0.946 0.845 0.000  0.173
+  k562 raw_Energy   NCP-xline 0.896 0.935 0.844 0.000  0.171
+  k562 raw_Energy  Mond-prior 0.896 0.935 0.844 0.000  0.171
+  k562 raw_Energy  Rob2-prior 0.952 0.981 0.917 0.000  0.171
+  k562 raw_Energy Oracle-Mond 0.907 0.901 0.917 0.000  0.172
+  k562    nEnergy         SCP 0.899 0.808 1.000 0.000  2.634
+  k562    nEnergy   NCP-model 0.898 0.841 0.979 0.066  1.520
+  k562    nEnergy   NCP-xline 0.901 0.847 0.973 0.103  1.341
+  k562    nEnergy  Mond-prior 0.901 0.847 0.973 0.103  1.341
+  k562    nEnergy  Rob2-prior 0.952 0.928 0.988 0.041  1.341
+  k562    nEnergy Oracle-Mond 0.900 0.893 0.908 0.139  1.403
+  k562       nMMD         SCP 0.897 0.787 1.000 0.000  4.207
+  k562       nMMD   NCP-model 0.899 0.836 0.981 0.018  2.247
+  k562       nMMD   NCP-xline 0.902 0.842 0.978 0.056  1.969
+  k562       nMMD  Mond-prior 0.902 0.842 0.978 0.056  1.969
+  k562       nMMD  Rob2-prior 0.952 0.917 0.993 0.013  1.969
+  k562       nMMD Oracle-Mond 0.902 0.902 0.912 0.108  2.052
+  k562        nW1         SCP 0.900 0.755 0.993 0.000  0.739
+  k562        nW1   NCP-model 0.898 0.882 0.940 0.044  0.653
+  k562        nW1   NCP-xline 0.896 0.895 0.920 0.054  0.646
+  k562        nW1  Mond-prior 0.896 0.895 0.920 0.054  0.646
+  k562        nW1  Rob2-prior 0.948 0.947 0.958 0.031  0.646
+  k562        nW1 Oracle-Mond 0.903 0.907 0.897 0.059  0.651
+  rpe1 raw_Energy         SCP 0.906 0.931 0.845 0.000  0.434
+  rpe1 raw_Energy   NCP-model 0.897 0.924 0.831 0.172  0.381
+  rpe1 raw_Energy   NCP-xline 0.900 0.922 0.848 0.187  0.373
+  rpe1 raw_Energy  Mond-prior 0.900 0.921 0.849 0.197  0.373
+  rpe1 raw_Energy  Rob2-prior 0.954 0.964 0.930 0.061  0.374
+  rpe1 raw_Energy Oracle-Mond 0.908 0.894 0.918 0.250  0.371
+  rpe1    nEnergy         SCP 0.905 0.824 1.000 0.000  1.578
+  rpe1    nEnergy   NCP-model 0.903 0.846 0.986 0.168  1.166
+  rpe1    nEnergy   NCP-xline 0.906 0.849 0.981 0.225  0.927
+  rpe1    nEnergy  Mond-prior 0.905 0.850 0.981 0.224  0.932
+  rpe1    nEnergy  Rob2-prior 0.950 0.916 0.992 0.127  0.941
+  rpe1    nEnergy Oracle-Mond 0.906 0.907 0.907 0.239  1.027
+  rpe1       nMMD         SCP 0.906 0.825 1.000 0.000  1.768
+  rpe1       nMMD   NCP-model 0.904 0.844 0.993 0.124  1.163
+  rpe1       nMMD   NCP-xline 0.904 0.846 0.987 0.206  0.906
+  rpe1       nMMD  Mond-prior 0.905 0.846 0.987 0.207  0.910
+  rpe1       nMMD  Rob2-prior 0.952 0.918 0.996 0.105  0.921
+  rpe1       nMMD Oracle-Mond 0.903 0.902 0.908 0.226  1.032
+  rpe1        nW1         SCP 0.901 0.744 0.998 0.000  0.637
+  rpe1        nW1   NCP-model 0.903 0.824 0.972 0.168  0.512
+  rpe1        nW1   NCP-xline 0.904 0.832 0.973 0.209  0.484
+  rpe1        nW1  Mond-prior 0.907 0.835 0.974 0.205  0.485
+  rpe1        nW1  Rob2-prior 0.953 0.914 0.990 0.141  0.486
+  rpe1        nW1 Oracle-Mond 0.901 0.896 0.900 0.222  0.490
